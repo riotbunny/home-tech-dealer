@@ -4,6 +4,7 @@ import { Wifi, ShieldCheck, PhoneCall, CheckCircle2, Lock, MapPin, Compass } fro
 import { DEFAULT_PHONE_NUMBER } from '../services/catalogService';
 
 export function Footer({ 
+  widgetMode = false,
   onNavigate, 
   onOpenAdminLogin,
   phoneNumber = DEFAULT_PHONE_NUMBER,
@@ -22,11 +23,11 @@ export function Footer({
               <BrandLogo className="rounded bg-white" />
             </div>
             <p className="text-slate-400 text-xs leading-relaxed max-w-sm">
-              America's simplest home broadband comparison marketplace. Comparing fiber, cable, satellite, and 5G internet across 27 national and regional providers.
+              Compare home internet options by location, price and speed. Use the carrier comparison tool to review plans and connect with the selected provider.
             </p>
             <div className="pt-1 flex items-center gap-2 text-xs text-emerald-400">
               <ShieldCheck className="w-4 h-4" />
-              <span>100% Free Service &bull; Zero Markups or Hidden Fees</span>
+              <span>Compare plans for your home</span>
             </div>
           </div>
 
@@ -59,7 +60,7 @@ export function Footer({
               </li>
               <li>
                 <button onClick={() => onNavigate('providers')} className="hover:text-white transition-colors">
-                  All 27 Providers
+                  Compare Internet Plans
                 </button>
               </li>
               <li>
@@ -70,27 +71,8 @@ export function Footer({
             </ul>
           </div>
 
-          {/* Toll-Free Customer Order Desk */}
-          <div className="md:col-span-5 space-y-3">
-            <h4 className="text-white font-bold uppercase tracking-wider text-xs">
-              Toll-Free Phone Order Desk
-            </h4>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Prefer speaking with a human? Call our direct concierge line to check promotional gift cards, lock in your rate, and pick an installation date.
-            </p>
-            <div className="pt-1">
-              <a
-                href={telHref}
-                className="inline-flex items-center gap-2.5 px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm transition-all shadow-sm"
-              >
-                <PhoneCall className="w-4 h-4" />
-                <span>Call: {phoneNumber}</span>
-              </a>
-              <div className="text-xs text-slate-400 mt-1.5">
-                Open 7 Days a Week &bull; Zero Hold Time
-              </div>
-            </div>
-          </div>
+          {!widgetMode && (<div className="md:col-span-5 space-y-3"><h4 className="text-white font-bold">Phone Order Desk</h4><a href={telHref}>Call: {phoneNumber}</a></div>)}
+          {widgetMode && (<div className="md:col-span-5 space-y-3"><h4 className="text-white font-bold uppercase tracking-wider">Find your next connection</h4><p className="text-sm leading-relaxed">Enter your service address in the comparison tool. Review the available offers and use the provider's contact or ordering link to take the next step.</p><a href="#internet-plans" className="inline-flex min-h-11 items-center rounded-lg bg-blue-600 px-5 py-3 font-bold text-white">Check Internet Plans</a></div>)}
         </div>
 
         {/* Crawlable Nationwide pSEO Directory Links for Googlebot & Users */}
@@ -243,9 +225,7 @@ export function Footer({
             <div className="flex items-center gap-2.5">
               <span>&copy; 2026 Home Tech Dealer Inc. All rights reserved.</span>
             </div>
-            <div className="text-xs text-slate-400">
-              Toll-Free Support &amp; Orders: {phoneNumber}
-            </div>
+            {!widgetMode && <div className="text-xs text-slate-400">Toll-Free Support &amp; Orders: {phoneNumber}</div>}
           </div>
         </div>
       </div>

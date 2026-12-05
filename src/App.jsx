@@ -1,25 +1,8 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { triggerHaptic } from './utils/haptics';
-import { Header } from './components/Header';
-import { HeroSection } from './components/HeroSection';
-import { AddressQualifier } from './components/AddressQualifier';
-import { ComparisonCart } from './components/ComparisonCart';
-import { CallToOrderModal } from './components/CallToOrderModal';
-import { MovingConcierge } from './components/MovingConcierge';
-import { ProviderMatrix } from './components/ProviderMatrix';
-import { CustomerFaq } from './components/CustomerFaq';
-import { SpeedQuizModal } from './components/SpeedQuizModal';
 import { AdminLoginModal } from './components/AdminLoginModal';
 import { AdminPortal } from './components/AdminPortal';
-import { MobileStickyActionBar } from './components/MobileStickyActionBar';
-import { SwitcherSavingsCalculator } from './components/SwitcherSavingsCalculator';
-import { Footer } from './components/Footer';
-import { LocalMarketGuide } from './components/LocalMarketGuide';
 import { CityDirectoryModal } from './components/CityDirectoryModal';
-import { BreadcrumbNav } from './components/BreadcrumbNav';
-import { StateHubView } from './components/StateHubView';
-import { CarrierComparisonView } from './components/CarrierComparisonView';
-import { CarrierHubView } from './components/CarrierHubView';
 import { useCityRoute } from './hooks/useCityRoute';
 import { updateCitySEO, restoreHomepageSEO } from './services/seoService';
 import { getNearbyCities, createCitySlug } from './data/usCitiesData';
@@ -40,12 +23,8 @@ import {
   saveStoredTopPicks,
   DEFAULT_PHONE_NUMBER
 } from './services/catalogService';
-import { APIProvider } from '@vis.gl/react-google-maps';
-import { Layers, ArrowRight, X, PhoneCall } from 'lucide-react';
-import { AntiSnoop } from './components/AntiSnoop';
-import { LeadFunnel } from './components/LeadFunnel';
-import { PaidInternetLandingPage } from './components/PaidInternetLandingPage';
 import { LegalPage } from './components/LegalPages';
+import { WidgetExperience } from './components/WidgetExperience';
 
 export function App() {
   const initialLoc = getStoredDefaultLocation();
@@ -396,269 +375,18 @@ export function App() {
   };
 
   return (
-    <APIProvider 
-      apiKey={googleApiKey} 
-      solutionChannel="gmp_git_agentskills_v1"
-    >
-      <div className={`min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans selection:bg-blue-600 selection:text-white pb-20 lg:pb-0 ${import.meta.env.PROD ? 'select-none' : ''}`}>
-      <AntiSnoop />
-      {legalPageType ? (
-        <LegalPage page={legalPageType} />
-      ) : isPaidInternetLocalRoute ? (
-        <PaidInternetLandingPage
-          phoneNumber={routedPhoneNumber}
+    <>
+      {legalPageType ? <LegalPage page={legalPageType} /> : (
+        <WidgetExperience
+          routeData={currentCityData}
+          isPaidLocal={isPaidInternetLocalRoute}
+          cityName={cityName}
+          state={selectedMarket?.state || currentCityData?.state || ''}
+          zip={selectedMarket?.zip || currentCityData?.zip || ''}
+          onNavigateCity={(path) => navigateToCity(path, null, null, true)}
+          onOpenCityDirectory={() => setIsCityDirectoryOpen(true)}
         />
-      ) : (
-      <>
-      {/* Consumer Header */}
-      <Header
-        activeTab={activeTab}
-        setActiveTab={setActiveTab}
-        comparisonCartCount={comparisonCart.length}
-        onOpenCart={() => setIsCartOpen(true)}
-        onOpenSpeedQuiz={() => setIsSpeedQuizOpen(true)}
-        detectedLocation={detectedLocation}
-        cityName={cityName}
-        state={selectedMarket?.state || currentCityData?.state || ''}
-        zip={selectedMarket?.zip || currentCityData?.zip || ''}
-        phoneNumber={routedPhoneNumber}
-        onOpenCityDirectory={() => setIsCityDirectoryOpen(true)}
-        isSqueezePage={isLeadFunnelRoute}
-        onOpenAdminLogin={() => setIsAdminLoginOpen(true)}
-      />
-
-      {isLeadFunnelRoute ? (
-        <LeadFunnel phoneNumber={routedPhoneNumber} catalog={catalog} />
-      ) : (
-        <>
-          {/* Hero Section */}
-          <HeroSection
-            isStatePage={currentCityData?.routeType === 'state'}
-            onSelectNearbyCity={handleSelectNearbyCity}
-            nearbyCities={nearbyCities}
-            cityName={cityName}
-            state={selectedMarket?.state || currentCityData?.state || ''}
-        zip={selectedMarket?.zip || currentCityData?.zip || ''}
-        phoneNumber={routedPhoneNumber}
-        onSearchAddress={(addr) => {
-          setActiveTab('qualifier');
-          handlePerformAddressSearch(addr);
-          setTimeout(() => {
-            const gridEl = document.getElementById('carrier-results-grid') || document.getElementById('plans-marketplace');
-            if (gridEl) gridEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 200);
-        }}
-        onOpenSpeedQuiz={() => setIsSpeedQuizOpen(true)}
-      />
-
-      {/* Dynamic Programmatic SEO Breadcrumb Hierarchy & Schema */}
-      <BreadcrumbNav 
-        routeData={currentCityData}
-        onNavigate={(path) => navigateToCity(path, null, null, true)}
-      />
-
-      {/* Main Content Area */}
-      <main id="navigation-content" tabIndex={-1} className="flex-1 scroll-mt-24">
-        {activeTab === 'qualifier' && currentCityData?.routeType === 'state' && (
-          <StateHubView
-            stateCode={currentCityData.state}
-            stateName={currentCityData.stateName || currentCityData.state}
-            phoneNumber={routedPhoneNumber}
-            onSelectCity={(path) => navigateToCity(path, null, null, true)}
-            onOpenCallToOrder={handleOpenCallToOrder}
-          />
-        )}
-
-        {activeTab === 'qualifier' && currentCityData?.routeType === 'compare' && (
-          <CarrierComparisonView
-            carrierAId={currentCityData.carrierA}
-            carrierBId={currentCityData.carrierB}
-            phoneNumber={routedPhoneNumber}
-            onNavigateComparison={(path) => navigateToCity(path, null, null, true)}
-          />
-        )}
-
-        {activeTab === 'qualifier' && currentCityData?.routeType === 'provider' && (
-          <CarrierHubView
-            carrierId={currentCityData.carrierId}
-            cityName={currentCityData.cityName}
-            stateName={currentCityData.stateName || currentCityData.state}
-            phoneNumber={routedPhoneNumber}
-            onSelectCity={(path) => navigateToCity(path, null, null, true)}
-          />
-        )}
-
-        {activeTab === 'qualifier' && currentCityData?.routeType !== 'state' && currentCityData?.routeType !== 'compare' && currentCityData?.routeType !== 'provider' && (
-          <>
-            <AddressQualifier
-              comparisonCart={comparisonCart}
-              onToggleCartPlan={handleToggleCartPlan}
-              onOpenCart={() => setIsCartOpen(true)}
-              onOpenCallToOrder={handleOpenCallToOrder}
-              onOpenSpeedQuiz={() => setIsSpeedQuizOpen(true)}
-              currentAddress={currentAddress}
-              setCurrentAddress={setCurrentAddress}
-              isAddressQualified={isAddressQualified}
-              onClearAddress={handleClearAddress}
-              activeProviderIds={activeProviderIds}
-              lookupSource={lookupSource}
-              isSearching={isSearching}
-              onExecuteSearch={handlePerformAddressSearch}
-              onSelectNearbyCity={handleSelectNearbyCity}
-              nearbyCities={nearbyCities}
-              speedFilterOverride={speedFilterOverride}
-              techFilter={currentCityData?.techFilter}
-              topPicks={topPicks}
-              catalog={catalog}
-              cityName={cityName}
-              state={selectedMarket?.state || currentCityData?.state || ''}
-              zip={selectedMarket?.zip || currentCityData?.zip || ''}
-              phoneNumber={routedPhoneNumber}
-            />
-
-            {/* Interactive Switcher Savings Calculator (Positioned below plans as an objection handler) */}
-            <SwitcherSavingsCalculator
-              phoneNumber={routedPhoneNumber}
-              onScrollToMarketplace={() => {
-                const el = document.getElementById('carrier-results-grid') || document.getElementById('plans-marketplace');
-                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
-            />
-            {/* Embedded Mover Teaser Banner */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-              <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-blue-600 to-indigo-700 text-white flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider bg-white/20 text-white px-2.5 py-1 rounded-full">
-                    Moving Soon?
-                  </span>
-                  <h3 className="text-xl sm:text-2xl font-extrabold text-white mt-2.5">
-                    Let our Moving Concierge handle your internet setup for free.
-                  </h3>
-                  <p className="text-xs sm:text-sm text-blue-100 mt-1 max-w-xl">
-                    Save up to $480/year with exclusive mover bundle discounts, waived setup fees, and gift cards.
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <a
-                    href={`tel:${phoneNumber.replace(/\D/g, '')}`}
-                    className="px-5 py-3 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 font-extrabold text-xs flex items-center gap-2 shadow-sm shrink-0 transition-all"
-                  >
-                    <PhoneCall className="w-4 h-4 text-emerald-600" />
-                    <span>Call {phoneNumber}</span>
-                  </a>
-                  <button
-                    onClick={() => setActiveTab('mover')}
-                    className="px-5 py-3 rounded-2xl bg-blue-700/80 hover:bg-blue-700 text-white font-bold text-xs flex items-center gap-2 border border-white/20 shrink-0 transition-all"
-                  >
-                    <span>Moving Guide</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            {/* Local Market Overview Guide & Hyper-Targeted Local FAQs for pSEO Authority */}
-            <LocalMarketGuide
-              cityName={cityName}
-              state={selectedMarket?.state || currentCityData?.state || ''}
-              zip={selectedMarket?.zip || currentCityData?.zip || ''}
-              marketData={selectedMarket || currentCityData}
-              phoneNumber={routedPhoneNumber}
-            />
-
-            {/* General Consumer Service FAQs */}
-            <CustomerFaq />
-          </>
-        )}
-
-        {activeTab === 'mover' && (
-          <MovingConcierge
-            onNavigateToSearch={() => {
-              setActiveTab('qualifier');
-              window.scrollTo({ top: 350, behavior: 'smooth' });
-            }}
-            phoneNumber={routedPhoneNumber}
-          />
-        )}
-
-        {activeTab === 'providers' && (
-          <ProviderMatrix
-            onSelectProviderForFilter={() => setActiveTab('qualifier')}
-            catalog={catalog}
-          />
-        )}
-
-        {activeTab === 'faq' && (
-          <CustomerFaq />
-        )}
-      </main>
-
-      {/* Floating Bottom Comparison Dock */}
-      {comparisonCart.length > 0 && (
-        <div className="fixed bottom-4 left-1/2 z-40 hidden w-[95%] max-w-2xl -translate-x-1/2 animate-slide-up items-center justify-between gap-4 rounded-2xl border border-slate-700 bg-slate-900 p-3.5 text-white shadow-2xl lg:flex">
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-amber-500 text-slate-900 flex items-center justify-center font-bold text-xs">
-              {comparisonCart.length}/3
-            </div>
-            <div>
-              <div className="text-xs font-bold flex items-center gap-1.5">
-                <span>Comparison Cart</span>
-                <span className="text-xs text-amber-400 font-medium">({comparisonCart.map(p => p.providerName).join(', ')})</span>
-              </div>
-              <div className="text-xs text-slate-400 hidden sm:block">
-                Compare speeds, prices, and perks side-by-side.
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setIsCartOpen(true)}
-              className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-900 font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all"
-            >
-              <Layers className="w-3.5 h-3.5" />
-              <span>Compare Side-by-Side</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-            <button
-              onClick={handleClearCart}
-              className="p-2 text-slate-400 hover:text-red-400 transition-colors"
-              title="Clear comparison"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
       )}
-
-      {/* 3-Way Plan Comparison Modal */}
-      <ComparisonCart
-        isOpen={isCartOpen}
-        onClose={() => setIsCartOpen(false)}
-        cartPlans={comparisonCart}
-        onRemovePlan={handleRemoveCartPlan}
-        onClearCart={handleClearCart}
-        onOpenBuyflowModal={(plan) => handleOpenCallToOrder(plan)}
-        currentAddress={currentAddress}
-        phoneNumber={routedPhoneNumber}
-      />
-
-      {/* Customer Call-To-Order & Immediate Callback Modal */}
-      <CallToOrderModal
-        isOpen={callToOrderState.isOpen}
-        onClose={handleCloseCallToOrder}
-        selectedPlan={callToOrderState.plan}
-        currentAddress={callToOrderState.address}
-        phoneNumber={routedPhoneNumber}
-      />
-
-      {/* 30-Second Speed Matcher Quiz Modal */}
-      <SpeedQuizModal
-        isOpen={isSpeedQuizOpen}
-        onClose={() => setIsSpeedQuizOpen(false)}
-        onApplySpeedFilter={handleApplySpeedFilter}
-      />
-
       {/* Admin Authentication Login Modal */}
       <AdminLoginModal
         isOpen={isAdminLoginOpen}
@@ -685,36 +413,14 @@ export function App() {
         }}
       />
 
-      {/* Consumer Footer with discreet admin shortcut & crawlable pSEO links */}
-      <Footer
-        onNavigate={setActiveTab}
-        onOpenAdminLogin={() => setIsAdminLoginOpen(true)}
-        phoneNumber={routedPhoneNumber}
-        onOpenCityDirectory={() => setIsCityDirectoryOpen(true)}
-        onSelectCity={(slug) => navigateToCity(slug, null, true)}
-      />
 
-      {/* 50 States & Cities Directory Modal for pSEO & User Navigation */}
       <CityDirectoryModal
         isOpen={isCityDirectoryOpen}
         onClose={() => setIsCityDirectoryOpen(false)}
-        onSelectCity={(slug) => navigateToCity(slug, null, true)}
+        onSelectCity={(path) => navigateToCity(path, null, null, true)}
         currentCityName={cityName}
       />
-
-      {/* Mobile Floating Sticky Action Bar for Instant 1-Tap Calling & Compare */}
-      <MobileStickyActionBar
-        phoneNumber={routedPhoneNumber}
-        comparisonCartCount={comparisonCart.length}
-        onOpenCart={() => setIsCartOpen(true)}
-        onOpenSpeedQuiz={() => setIsSpeedQuizOpen(true)}
-      />
-        </>
-      )}
-      </>
-      )}
-      </div>
-    </APIProvider>
+    </>
   );
 }
 

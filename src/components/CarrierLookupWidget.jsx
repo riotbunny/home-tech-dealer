@@ -1,0 +1,38 @@
+import React, { useEffect, useRef, useState } from 'react';
+
+export function CarrierLookupWidget({ zip = '', city = '', state = '' }) {
+  const frame = useRef(null);
+  const [height, setHeight] = useState(700);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  // Keep a shopper's entered location/results when the parent geolocation resolves.
+  const [initialLocation] = useState(() => ({ zip: /^\d{5}$/.test(zip) ? zip : '', city, state }));
+  useEffect(() => {
+    const receive = (event) => {
+      if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow) return;
+      const data = event.data;
+      if (data?.type === 'htd:carrier-widget-height' && Number.isFinite(data.height) && data.height > 0) {
+        setHeight(Math.max(350, Math.min(100000, Math.ceil(data.height))));
+      } else if (data?.type === 'htd:carrier-widget-error') setFailed(true);
+      else if (data?.type === 'htd:carrier-widget-ready') setFailed(false);
+    };
+    window.addEventListener('message', receive);
+    return () => window.removeEventListener('message', receive);
+  }, []);
+  return (
+    <div className="carrier-lookup">
+      <iframe
+        ref={frame}
+        title="Compare local internet plans"
+        src={`/carrier-widget.html?zip=${encodeURIComponent(initialLocation.zip)}&city=${encodeURIComponent(initialLocation.city)}&state=${encodeURIComponent(initialLocation.state)}&attempt=${attempt}`}
+        style={{ height }}
+        className="carrier-lookup-frame"
+        referrerPolicy="strict-origin-when-cross-origin"
+      />
+      <div className="carrier-lookup-retry">
+        {failed && <p role="status">Having trouble loading plans? Reload the comparison tool to try again.</p>}
+        <button type="button" onClick={() => { setFailed(false); setHeight(700); setAttempt(value => value + 1); }}>Reload comparison tool</button>
+      </div>
+    </div>
+  );
+}

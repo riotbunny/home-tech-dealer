@@ -20,7 +20,7 @@ function render(data) {
   return `<header style="padding:24px"><a href="/"><img src="/hometechdealer-logo.png" alt="HomeTechDealer" width="205" height="54"></a></header>
   <main style="max-width:1100px;margin:auto;padding:24px;font-family:Arial,sans-serif">
   <p>Authorized Internet Dealer</p><h1>Internet Providers in ${escape(area)}</h1>
-  <p>${escape(meta.description)}</p><a class="js-google-phone-link" href="tel:18552158469">Call Now to Check Promotions: <span class="js-google-phone-number">1(855)215-8469</span></a>
+  <p>${escape(meta.description)}</p><section id="internet-plans"><h2>Compare internet plans for your home</h2><p>Use the Allconnect / MyFinance comparison tool on this page to enter your service address, review local options and connect with a selected provider. JavaScript is required to load the tool.</p><noscript><p>Please enable JavaScript to use the carrier comparison tool.</p></noscript></section>
   <h2>${escape(profile?.focus || 'Prepare for an address-specific availability check')}</h2>
   <p>${escape(profile?.advice || 'Have your complete street address, apartment or unit number, ZIP and preferred activation date ready. A city or ZIP listing does not confirm service at an individual home.')}</p>
   <ul>${(profile?.questions || ['Which carriers can take an order at my exact address?', 'What are the monthly price, equipment fees and contract terms?', 'Is self-installation possible, or is an appointment required?']).map(q => `<li>${escape(q)}</li>`).join('')}</ul>

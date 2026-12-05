@@ -4,7 +4,7 @@ import { CURATED_CITIES, createCitySlug } from '../data/usCitiesData';
 import { getLocalGuide } from '../data/localGuides';
 import { DEFAULT_PHONE_NUMBER } from '../services/catalogService';
 
-export function LocalMarketGuide({ cityName = '', state = '', zip = '', phoneNumber = DEFAULT_PHONE_NUMBER }) {
+export function LocalMarketGuide({ widgetMode = false, cityName = '', state = '', zip = '', phoneNumber = DEFAULT_PHONE_NUMBER }) {
   const area = cityName && cityName !== 'Your Area' ? `${cityName}${state ? `, ${state}` : ''}` : 'Your Area';
   const profile = getLocalGuide(cityName, state);
   const nearby = CURATED_CITIES.filter(c => c.state === state && c.city.toLowerCase() !== cityName.toLowerCase()).slice(0, 6);
@@ -29,7 +29,7 @@ export function LocalMarketGuide({ cityName = '', state = '', zip = '', phoneNum
         <p className="text-xs text-slate-500 mt-4">HomeTechDealer is an authorized dealer. This guide is not a live coverage report or an FCC endorsement. Carrier confirmation is required.</p>
       </article>
     </div>
-    <a href={`tel:${phoneNumber.replace(/\D/g, '')}`} className="js-google-phone-link inline-flex items-center gap-2 bg-emerald-600 text-white font-bold px-5 py-3 rounded-md mt-6"><PhoneCall size={18} />Call to Check Availability &amp; Promotions</a>
+    {widgetMode ? <a href="#internet-plans" className="widget-primary mt-6">Check Available Plans</a> : <a href={`tel:${phoneNumber.replace(/\D/g, '')}`} className="js-google-phone-link inline-flex items-center gap-2 bg-emerald-600 text-white font-bold px-5 py-3 rounded-md mt-6"><PhoneCall size={18} />Call to Check Availability &amp; Promotions</a>}
     {nearby.length > 0 && <nav className="mt-8" aria-label="Other cities in this state">
       <h3 className="font-bold">Explore other {state} city guides</h3>
       <div className="flex flex-wrap gap-3 mt-3">{nearby.map(c => <a className="text-blue-700 underline" key={`${c.city}-${c.zip}`} href={`/internet/${c.state.toLowerCase()}/${createCitySlug(c.city)}`}>{c.city}, {c.state}</a>)}</div>
