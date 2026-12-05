@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { canonicalInternetPath } from '../src/services/canonicalRoutes.js';
 import { resolveLocationRoute, getNearbyCities } from '../src/data/usCitiesData.js';
 import { getNearbyRadiusCities } from '../src/data/usCitiesRadiusData.js';
@@ -60,11 +60,43 @@ test('priority pages ship real HTML titles, canonicals and useful text before Ja
   for (const path of ['internet/tx/houston/77031', 'internet/la', 'internet/ky/louisville/40214']) {
     const html = readFileSync(`dist/${path}/index.html`, 'utf8');
     assert(html.includes(`href="https://www.hometechdealer.com/${path}"`));
-    assert(html.includes('Call Now to Check Promotions'));
+    assert(html.includes('Your Home. Your Budget. Your Internet.'));
+    assert(html.includes('Compare prices and speeds, then sign up online.'));
     assert(html.includes('FCC National Broadband Map'));
     assert(!html.includes('aggregateRating'));
     assert(html.includes('AW-16641283046'));
     assert(html.includes('GfRBCLbLgZAdEOanl_89'));
     assert(!html.includes('6a55CPnRiJAdEOanl_89'));
   }
+});
+
+
+test('every published sitemap destination has local SEO in initial HTML, without JavaScript', () => {
+  const template = readFileSync('dist/app.html', 'utf8');
+  const googleTag = value => value.match(/<!-- Google tag[\s\S]*?<\/script>\s*<script>[\s\S]*?<\/script>/)?.[0];
+  assert(googleTag(template), 'Missing tracking template');
+  let checked = 0;
+  for (const file of readdirSync('public').filter(name => /^sitemap-.+\.xml$/.test(name))) {
+    for (const [, destination] of readFileSync(`public/${file}`, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) {
+      const url = new URL(destination);
+      const data = url.pathname === '/' ? null : resolveLocationRoute(url.pathname);
+      const meta = getPageMetadata(data);
+      const html = readFileSync(url.pathname === '/' ? 'dist/index.html' : `dist${url.pathname}/index.html`, 'utf8');
+      const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      assert(html.includes(`<title>${escape(meta.title)}</title>`), destination);
+      assert(html.includes(`<meta name="description" content="${escape(meta.description)}"`), destination);
+      assert(html.includes(`<link rel="canonical" href="${destination}"`), destination);
+      const schema = html.match(/<script id="pseo-jsonld" type="application\/ld\+json">([\s\S]*?)<\/script>/);
+      assert(schema, destination);
+      assert.deepEqual(JSON.parse(schema[1]), getPageSchema(data), destination);
+      assert(html.includes('Internet ordering guide for '), destination);
+      if (data?.routeType === 'city') {
+        assert(html.includes(escape(`${data.cityName}, ${data.state}${data.zip ? ` ${data.zip}` : ''}`)), destination);
+      }
+      assert.equal(googleTag(html), googleTag(template), `Tracking differs on ${destination}`);
+      assert(!html.includes('<iframe'), `Widget should initialize only in the React view: ${destination}`);
+      checked++;
+    }
+  }
+  assert(checked > 40000, `Unexpectedly small sitemap coverage: ${checked}`);
 });

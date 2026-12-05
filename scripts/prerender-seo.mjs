@@ -1,4 +1,4 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { CURATED_CITIES, US_STATES, createCitySlug, resolveLocationRoute } from '../src/data/usCitiesData.js';
 import { LOCAL_GUIDES, getLocalGuide } from '../src/data/localGuides.js';
@@ -10,18 +10,32 @@ await writeFile('dist/app.html', base);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const extraZipPages = ['/internet/tx/houston/77031', '/internet/tx/houston/77268', '/internet/ky/louisville/40214', '/internet/tx/houston/77033', '/internet/oh/columbus/43216', '/internet/tn/lafayette/37083', '/internet/va/iron-gate/24448'];
 const paths = new Set(['/', ...US_STATES.map(s => `/internet/${s.code.toLowerCase()}`), ...CURATED_CITIES.map(c => `/internet/${c.state.toLowerCase()}/${createCitySlug(c.city)}`), ...Object.keys(LOCAL_GUIDES).map(key => `/internet/${key}`), ...extraZipPages]);
+// Render every published sitemap destination, not just the curated priority set.
+// Keep the sitemap and routing data as the source of truth; do not invent URLs.
+for (const file of (await readdir('public')).filter(name => /^sitemap-.+\.xml$/.test(name)).sort()) {
+  const xml = await readFile(`public/${file}`, 'utf8');
+  for (const [, value] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+    const url = new URL(value);
+    if (url.origin !== 'https://www.hometechdealer.com' || url.search || url.hash) {
+      throw new Error(`Unexpected sitemap destination in ${file}: ${value}`);
+    }
+    paths.add(url.pathname);
+  }
+}
+
 
 function render(data) {
   const meta = getPageMetadata(data);
   const isState = data?.routeType === 'state';
-  const area = isState ? data.stateName : data ? `${data.cityName}, ${data.state}` : 'Your Area';
+  const area = isState ? data.stateName : data ? `${data.cityName}, ${data.state}${data.zip ? ` ${data.zip}` : ''}` : 'Your Area';
   const profile = getLocalGuide(data?.cityName, data?.state);
   const cities = CURATED_CITIES.filter(c => c.state === data?.state).slice(0, 12);
   return `<header style="padding:24px"><a href="/"><img src="/hometechdealer-logo.png" alt="HomeTechDealer" width="205" height="54"></a></header>
   <main style="max-width:1100px;margin:auto;padding:24px;font-family:Arial,sans-serif">
   <h1>Your Home. Your Budget. Your Internet.</h1>
   <p>Compare prices and speeds, then sign up online.</p><section id="internet-plans"><h2>Compare internet plans for your home</h2><p>Use the Allconnect / MyFinance comparison tool on this page to enter your service address, review local options and connect with a selected provider. JavaScript is required to load the tool.</p><noscript><p>Please enable JavaScript to use the carrier comparison tool.</p></noscript></section>
-  <h2>${escape(profile?.focus || 'Prepare for an address-specific availability check')}</h2>
+  <h2>Internet ordering guide for ${escape(area)}</h2>
+  <h3>${escape(profile?.focus || 'Prepare for an address-specific availability check')}</h3>
   <p>${escape(profile?.advice || 'Have your complete street address, apartment or unit number, ZIP and preferred activation date ready. A city or ZIP listing does not confirm service at an individual home.')}</p>
   <ul>${(profile?.questions || ['Which carriers can take an order at my exact address?', 'What are the monthly price, equipment fees and contract terms?', 'Is self-installation possible, or is an appointment required?']).map(q => `<li>${escape(q)}</li>`).join('')}</ul>
   <h2>Research coverage and plan terms</h2><p>Provider availability, pricing and installation vary by address. Confirm order eligibility with the selected carrier.</p>
@@ -31,9 +45,9 @@ function render(data) {
   </main><footer style="padding:24px"><a href="/terms">Terms of Service</a> · <a href="/privacy">Privacy Policy</a> · <a href="/disclaimers">Disclaimers</a></footer>`;
 }
 
-for (const path of paths) {
+async function renderPath(path) {
   const data = path === '/' ? null : resolveLocationRoute(path);
-  if (path !== '/' && !data) throw new Error(`Cannot render ${path}`);
+  if (path !== '/' && (!data || data.canonicalPath !== path)) throw new Error(`Cannot render non-canonical or unresolved path ${path}`);
   const meta = getPageMetadata(data);
   let html = base.replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(meta.title)}</title>`);
   for (const [attr, key, value] of [['name', 'description', meta.description], ['property', 'og:title', meta.title], ['property', 'og:description', meta.description], ['property', 'og:url', meta.canonical], ['name', 'twitter:title', meta.title], ['name', 'twitter:description', meta.description]]) {
@@ -49,4 +63,10 @@ for (const path of paths) {
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, html);
 }
-console.log(`Rendered ${paths.size} existing home, state, city and priority ZIP pages with initial HTML metadata and content.`);
+// Bounded writes avoid creating tens of thousands of open file handles.
+const pendingPaths = [...paths];
+let nextPath = 0;
+await Promise.all(Array.from({ length: 16 }, async () => {
+  while (nextPath < pendingPaths.length) await renderPath(pendingPaths[nextPath++]);
+}));
+console.log(`Rendered ${paths.size} existing canonical sitemap and priority pages with initial HTML metadata and local content.`);
