@@ -16,9 +16,9 @@ export function WidgetExperience({ routeData, isPaidLocal, cityName, state, zip,
   routeData = initialRoute;
   const city = cityName && !/^your (area|local)$/i.test(cityName) ? cityName : '';
   const isState = routeData?.routeType === 'state';
-  const area = isState ? routeData.stateName : city ? `${city}${state && state !== 'USA' ? `, ${state}` : ''}${zip ? ` ${zip}` : ''}` : 'Your Area';
+  const area = isState ? routeData.stateName : city ? `${city}${state && state !== 'USA' ? `, ${state}` : ''}` : 'Your Area';
   const isSpecial = ['compare', 'provider'].includes(routeData?.routeType);
-  const headline = isSpecial ? getPageMetadata(routeData).title.split(' | ')[0] : `Internet Providers in ${area}`;
+  const headline = isSpecial ? getPageMetadata(routeData).title.split(' | ')[0] : `Find Your Next Internet Plan in ${area}`;
   const marketZip = zip || CURATED_CITIES.find(item => item.state === state && item.city.toLowerCase() === city.toLowerCase())?.zip || '';
   const cities = CURATED_CITIES.filter(item => item.state === state).slice(0, 12);
   useEffect(() => {
@@ -47,14 +47,11 @@ export function WidgetExperience({ routeData, isPaidLocal, cityName, state, zip,
         <nav aria-label="Main navigation"><a href="#internet-plans">Find Plans</a><a href="#moving-guide" className="widget-desktop-link">Moving Guide</a><a href="#shopping-help" className="widget-desktop-link">FAQs &amp; Help</a><button type="button" onClick={onOpenCityDirectory} className="widget-desktop-link">Locations</button></nav>
       </div></header>
       <main>
-        <section className="widget-shell widget-intro">
-          <p className="widget-eyebrow">Home internet, made simpler</p>
-          <h1>{headline}</h1>
-          <p className="widget-intro-copy">Find local internet options, compare prices and speeds, and choose a plan that fits your home.</p>
-          <a className="widget-primary" href="#internet-plans">Check Available Plans</a>
-          <p className="widget-intro-note">Check the location shown in the tool and enter your service address for more relevant results. Availability and offers vary by address.</p>
-        </section>
         {!isPaidLocal && <BreadcrumbNav routeData={routeData} onNavigate={onNavigateCity} />}
+        <section className="widget-shell widget-intro">
+          <h1>{headline}</h1>
+          <p className="widget-intro-copy">Compare local plans by price and speed, then sign up online with your selected provider.</p>
+        </section>
         <section id="internet-plans" tabIndex={-1} className="widget-shell widget-results" aria-label="Internet plan comparison">
           <CarrierLookupWidget key={window.location.pathname} zip={marketZip} city={city} state={state} />
           <p className="widget-disclosure">Comparison results and provider contact options are supplied by Allconnect / MyFinance. Information entered into the tool is handled by that service. Review its advertiser disclosure and privacy policy. Confirm final availability, prices and installation with the selected provider.</p>
