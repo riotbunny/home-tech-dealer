@@ -5,7 +5,6 @@ import { BreadcrumbNav } from './BreadcrumbNav';
 import { Footer } from './Footer';
 import { CarrierLookupWidget } from './CarrierLookupWidget';
 import { CURATED_CITIES, createCitySlug, resolveLocationRoute } from '../data/usCitiesData';
-import { getPageMetadata } from '../services/seoMetadata';
 import './widgetExperience.css';
 
 export function WidgetExperience({ routeData, isPaidLocal, cityName, state, zip, onNavigateCity, onOpenCityDirectory }) {
@@ -15,10 +14,6 @@ export function WidgetExperience({ routeData, isPaidLocal, cityName, state, zip,
   zip = zip || initialRoute?.zip || '';
   routeData = initialRoute;
   const city = cityName && !/^your (area|local)$/i.test(cityName) ? cityName : '';
-  const isState = routeData?.routeType === 'state';
-  const area = isState ? routeData.stateName : city ? `${city}${state && state !== 'USA' ? `, ${state}` : ''}` : 'Your Area';
-  const isSpecial = ['compare', 'provider'].includes(routeData?.routeType);
-  const headline = isSpecial ? getPageMetadata(routeData).title.split(' | ')[0] : `Find Your Next Internet Plan in ${area}`;
   const marketZip = zip || CURATED_CITIES.find(item => item.state === state && item.city.toLowerCase() === city.toLowerCase())?.zip || '';
   const cities = CURATED_CITIES.filter(item => item.state === state).slice(0, 12);
   useEffect(() => {
@@ -49,8 +44,8 @@ export function WidgetExperience({ routeData, isPaidLocal, cityName, state, zip,
       <main>
         {!isPaidLocal && <BreadcrumbNav routeData={routeData} onNavigate={onNavigateCity} />}
         <section className="widget-shell widget-intro">
-          <h1>{headline}</h1>
-          <p className="widget-intro-copy">Compare local plans by price and speed, then sign up online with your selected provider.</p>
+          <h1>Your Home. Your Budget. Your Internet.</h1>
+          <p className="widget-intro-copy">Compare prices and speeds, then sign up online.</p>
         </section>
         <section id="internet-plans" tabIndex={-1} className="widget-shell widget-results" aria-label="Internet plan comparison">
           <CarrierLookupWidget key={window.location.pathname} zip={marketZip} city={city} state={state} />
