@@ -1,3 +1,6 @@
+import { PRIORITY_MARKET_GUIDES } from './priorityMarketGuides.js';
+
+// Keep the original enumeration stable: prerender and sitemap tooling use its keys.
 export const LOCAL_GUIDES = {
   'tx/houston': { city: 'Houston', state: 'TX', focus: 'Plan an apartment or household move', advice: 'For a move within Houston, check the new street address even if you are keeping the same provider. Include the apartment number and ask whether the new home needs a technician visit or qualifies for self-installation.', questions: ['Can service transfer to my new Houston address?', 'Does my apartment need building access or an existing connection?', 'What date can service begin, and when should I cancel the old service?'] },
   'ky/louisville': { city: 'Louisville', state: 'KY', focus: 'Check the exact service location', advice: 'When ordering internet for a Louisville address, use the complete postal address rather than a neighborhood or ZIP alone. A nearby household’s plan is useful for comparison, but it does not establish serviceability at your home.', questions: ['Is my street address eligible for the advertised plan?', 'Is equipment delivery or an installation appointment required?', 'What will the bill be after the introductory period?'] },
@@ -13,5 +16,6 @@ export const LOCAL_GUIDES = {
 
 export function getLocalGuide(city, state) {
   const slug = String(city || '').toLowerCase().replace(/[.'’]/g, '').replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
-  return LOCAL_GUIDES[`${String(state).toLowerCase()}/${slug}`] || null;
+  const key = `${String(state).toLowerCase()}/${slug}`;
+  return PRIORITY_MARKET_GUIDES[key] || LOCAL_GUIDES[key] || null;
 }

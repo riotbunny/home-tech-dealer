@@ -15,7 +15,7 @@ export function LocalMarketGuide({ widgetMode = false, cityName = '', state = ''
     <div className="grid md:grid-cols-2 gap-6 mt-6">
       <article className="border border-slate-200 rounded-lg p-5">
         <h3 className="font-bold text-lg">{profile?.focus || 'Prepare for your availability check'}</h3>
-        <p className="mt-3 leading-relaxed text-slate-600">{profile?.advice || 'Have your street address, apartment or unit number, ZIP code and preferred activation date ready. A city or ZIP search cannot confirm service at an individual home.'}</p>
+        <p className="mt-3 leading-relaxed text-slate-600">{profile?.advice || 'Have your street address, apartment or unit number, ZIP code and preferred activation date ready. A city or ZIP search cannot confirm service at an individual home.'}{profile?.resource && <> <a className="underline" href={profile.resource.url} target="_blank" rel="noopener noreferrer">{profile.resource.label}</a>.</>}</p>
         <h3 className="font-bold mt-5">Questions to ask before ordering</h3>
         <ul className="list-disc pl-5 space-y-2 mt-3 text-slate-600">{questions.map(q => <li key={q}>{q}</li>)}</ul>
       </article>

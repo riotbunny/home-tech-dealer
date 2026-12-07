@@ -1,0 +1,1973 @@
+{
+  "property": "sc-domain:hometechdealer.com",
+  "dateRange": [
+    "2026-09-06",
+    "2026-12-05"
+  ],
+  "reviewedAt": "2026-12-06",
+  "sourceExport": "hometechdealer.com-Performance-on-Search-2026-12-06.zip / Pages.csv",
+  "exportRows": 1000,
+  "method": "Group exported existing canonical city and ZIP pages by city/state. Score = clicks*10 + 2*log2(1+impressions) + impressions at positions 8â€“30 / 100. This is a prioritization heuristic, not a forecast. Query export is not joined to individual pages.",
+  "limitations": [
+    "The export contains the top 1,000 page rows, not every URL in the domain property.",
+    "Only existing canonical city/ZIP pages on www.hometechdealer.com are eligible; state pages and other subdomains are excluded.",
+    "Legacy URLs are grouped for analysis only. No routes, redirects, canonicals or sitemap entries change.",
+    "Aggregated position is impression-weighted across exported rows, not a forecast or a fixed keyword rank.",
+    "Queries were not joined to individual pages; no query-to-page attribution is claimed.",
+    "Advice is written as conditional shopping guidance, not a claim about local demographics, coverage, prices, savings or installation dates.",
+    "Local resources can have eligibility conditions; comparison-tool results need not include every local option."
+  ],
+  "markets": [
+    {
+      "rank": 1,
+      "key": "tx/houston",
+      "city": "Houston",
+      "state": "TX",
+      "clicks": 24,
+      "impressions": 11152,
+      "position": 32.38,
+      "score": 311.08,
+      "canonicalPaths": [
+        "/internet/tx/houston",
+        "/internet/tx/houston/77002",
+        "/internet/tx/houston/77008",
+        "/internet/tx/houston/77028",
+        "/internet/tx/houston/77031",
+        "/internet/tx/houston/77033",
+        "/internet/tx/houston/77066",
+        "/internet/tx/houston/77073",
+        "/internet/tx/houston/77074",
+        "/internet/tx/houston/77093",
+        "/internet/tx/houston/77217",
+        "/internet/tx/houston/77268"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 2,
+      "key": "az/chandler",
+      "city": "Chandler",
+      "state": "AZ",
+      "clicks": 9,
+      "impressions": 83,
+      "position": 21.38,
+      "score": 103.61,
+      "canonicalPaths": [
+        "/internet/az/chandler/85225",
+        "/internet/az/chandler/85249"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 3,
+      "key": "ny/new-york",
+      "city": "New York",
+      "state": "NY",
+      "clicks": 4,
+      "impressions": 4886,
+      "position": 30.77,
+      "score": 103.09,
+      "canonicalPaths": [
+        "/internet/ny/new-york",
+        "/internet/ny/new-york/10001",
+        "/internet/ny/new-york/10002",
+        "/internet/ny/new-york/10258",
+        "/internet/ny/new-york/10273"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 4,
+      "key": "ky/louisville",
+      "city": "Louisville",
+      "state": "KY",
+      "clicks": 7,
+      "impressions": 1152,
+      "position": 38.88,
+      "score": 91.37,
+      "canonicalPaths": [
+        "/internet/ky/louisville/40208",
+        "/internet/ky/louisville/40214",
+        "/internet/ky/louisville/40232",
+        "/internet/ky/louisville/40241"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 5,
+      "key": "oh/columbus",
+      "city": "Columbus",
+      "state": "OH",
+      "clicks": 4,
+      "impressions": 3147,
+      "position": 29.38,
+      "score": 76,
+      "canonicalPaths": [
+        "/internet/oh/columbus",
+        "/internet/oh/columbus/43215",
+        "/internet/oh/columbus/43216",
+        "/internet/oh/columbus/43291"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 6,
+      "key": "nc/pleasant-hill",
+      "city": "Pleasant Hill",
+      "state": "NC",
+      "clicks": 6,
+      "impressions": 118,
+      "position": 12.25,
+      "score": 74.97,
+      "canonicalPaths": [
+        "/internet/nc/pleasant-hill"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 7,
+      "key": "co/denver",
+      "city": "Denver",
+      "state": "CO",
+      "clicks": 4,
+      "impressions": 6621,
+      "position": 37.37,
+      "score": 67.55,
+      "canonicalPaths": [
+        "/internet/co/denver",
+        "/internet/co/denver/80202",
+        "/internet/co/denver/80209",
+        "/internet/co/denver/80225",
+        "/internet/co/denver/80271",
+        "/internet/co/denver/80295"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 8,
+      "key": "fl/miami",
+      "city": "Miami",
+      "state": "FL",
+      "clicks": 1,
+      "impressions": 6133,
+      "position": 32.82,
+      "score": 66.21,
+      "canonicalPaths": [
+        "/internet/fl/miami",
+        "/internet/fl/miami/33101",
+        "/internet/fl/miami/33133",
+        "/internet/fl/miami/33134",
+        "/internet/fl/miami/33135",
+        "/internet/fl/miami/33137",
+        "/internet/fl/miami/33155",
+        "/internet/fl/miami/33179",
+        "/internet/fl/miami/33199"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 9,
+      "key": "tx/dallas",
+      "city": "Dallas",
+      "state": "TX",
+      "clicks": 2,
+      "impressions": 2617,
+      "position": 37.82,
+      "score": 52.77,
+      "canonicalPaths": [
+        "/internet/tx/dallas/75201",
+        "/internet/tx/dallas/75204",
+        "/internet/tx/dallas/75214",
+        "/internet/tx/dallas/75223"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 10,
+      "key": "fl/orlando",
+      "city": "Orlando",
+      "state": "FL",
+      "clicks": 1,
+      "impressions": 3676,
+      "position": 33.85,
+      "score": 47,
+      "canonicalPaths": [
+        "/internet/fl/orlando",
+        "/internet/fl/orlando/32801",
+        "/internet/fl/orlando/32808",
+        "/internet/fl/orlando/32819",
+        "/internet/fl/orlando/32828",
+        "/internet/fl/orlando/32860",
+        "/internet/fl/orlando/32886"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 11,
+      "key": "tn/nashville",
+      "city": "Nashville",
+      "state": "TN",
+      "clicks": 0,
+      "impressions": 2937,
+      "position": 27.97,
+      "score": 45.19,
+      "canonicalPaths": [
+        "/internet/tn/nashville/37201",
+        "/internet/tn/nashville/37211",
+        "/internet/tn/nashville/37212",
+        "/internet/tn/nashville/37248"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 12,
+      "key": "ca/los-angeles",
+      "city": "Los Angeles",
+      "state": "CA",
+      "clicks": 2,
+      "impressions": 3513,
+      "position": 41.23,
+      "score": 43.56,
+      "canonicalPaths": [
+        "/internet/ca/los-angeles",
+        "/internet/ca/los-angeles/90012",
+        "/internet/ca/los-angeles/90075"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 13,
+      "key": "il/chicago",
+      "city": "Chicago",
+      "state": "IL",
+      "clicks": 1,
+      "impressions": 3316,
+      "position": 29.58,
+      "score": 40.72,
+      "canonicalPaths": [
+        "/internet/il/chicago",
+        "/internet/il/chicago/60601",
+        "/internet/il/chicago/60605",
+        "/internet/il/chicago/60631",
+        "/internet/il/chicago/60643",
+        "/internet/il/chicago/60675"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 14,
+      "key": "nc/greensboro",
+      "city": "Greensboro",
+      "state": "NC",
+      "clicks": 2,
+      "impressions": 501,
+      "position": 30.29,
+      "score": 40.57,
+      "canonicalPaths": [
+        "/internet/nc/greensboro/27401",
+        "/internet/nc/greensboro/27405",
+        "/internet/nc/greensboro/27407",
+        "/internet/nc/greensboro/27408"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 15,
+      "key": "nv/las-vegas",
+      "city": "Las Vegas",
+      "state": "NV",
+      "clicks": 2,
+      "impressions": 1013,
+      "position": 38.76,
+      "score": 40.1,
+      "canonicalPaths": [
+        "/internet/nv/las-vegas/89110",
+        "/internet/nv/las-vegas/89114",
+        "/internet/nv/las-vegas/89137",
+        "/internet/nv/las-vegas/89142",
+        "/internet/nv/las-vegas/89173"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 16,
+      "key": "id/boise",
+      "city": "Boise",
+      "state": "ID",
+      "clicks": 0,
+      "impressions": 1684,
+      "position": 21.45,
+      "score": 38.07,
+      "canonicalPaths": [
+        "/internet/id/boise/83703",
+        "/internet/id/boise/83713"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 17,
+      "key": "tx/san-antonio",
+      "city": "San Antonio",
+      "state": "TX",
+      "clicks": 1,
+      "impressions": 1718,
+      "position": 32.38,
+      "score": 37.84,
+      "canonicalPaths": [
+        "/internet/tx/san-antonio",
+        "/internet/tx/san-antonio/78205",
+        "/internet/tx/san-antonio/78232",
+        "/internet/tx/san-antonio/78247",
+        "/internet/tx/san-antonio/78249"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 18,
+      "key": "oh/cleveland",
+      "city": "Cleveland",
+      "state": "OH",
+      "clicks": 2,
+      "impressions": 174,
+      "position": 25.92,
+      "score": 36.6,
+      "canonicalPaths": [
+        "/internet/oh/cleveland",
+        "/internet/oh/cleveland/44198",
+        "/internet/oh/cleveland/44199"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 19,
+      "key": "fl/tampa",
+      "city": "Tampa",
+      "state": "FL",
+      "clicks": 0,
+      "impressions": 1819,
+      "position": 32.49,
+      "score": 36.08,
+      "canonicalPaths": [
+        "/internet/fl/tampa/33602",
+        "/internet/fl/tampa/33613",
+        "/internet/fl/tampa/33619",
+        "/internet/fl/tampa/33634",
+        "/internet/fl/tampa/33677"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 20,
+      "key": "ca/san-jose",
+      "city": "San Jose",
+      "state": "CA",
+      "clicks": 2,
+      "impressions": 245,
+      "position": 43.81,
+      "score": 35.89,
+      "canonicalPaths": [
+        "/internet/ca/san-jose",
+        "/internet/ca/san-jose/95113",
+        "/internet/ca/san-jose/95125",
+        "/internet/ca/san-jose/95171"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 21,
+      "key": "ok/tulsa",
+      "city": "Tulsa",
+      "state": "OK",
+      "clicks": 1,
+      "impressions": 658,
+      "position": 23.33,
+      "score": 35.31,
+      "canonicalPaths": [
+        "/internet/ok/tulsa/74189",
+        "/internet/ok/tulsa/74192"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 22,
+      "key": "nc/raleigh",
+      "city": "Raleigh",
+      "state": "NC",
+      "clicks": 1,
+      "impressions": 599,
+      "position": 26.84,
+      "score": 34.45,
+      "canonicalPaths": [
+        "/internet/nc/raleigh/27616",
+        "/internet/nc/raleigh/27619",
+        "/internet/nc/raleigh/27698"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 23,
+      "key": "az/phoenix",
+      "city": "Phoenix",
+      "state": "AZ",
+      "clicks": 1,
+      "impressions": 1142,
+      "position": 36.14,
+      "score": 34.15,
+      "canonicalPaths": [
+        "/internet/az/phoenix/85004",
+        "/internet/az/phoenix/85012",
+        "/internet/az/phoenix/85037",
+        "/internet/az/phoenix/85041",
+        "/internet/az/phoenix/85043",
+        "/internet/az/phoenix/85055",
+        "/internet/az/phoenix/85069"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 24,
+      "key": "ne/omaha",
+      "city": "Omaha",
+      "state": "NE",
+      "clicks": 1,
+      "impressions": 469,
+      "position": 25.7,
+      "score": 32.23,
+      "canonicalPaths": [
+        "/internet/ne/omaha/68106",
+        "/internet/ne/omaha/68144"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 25,
+      "key": "ga/atlanta",
+      "city": "Atlanta",
+      "state": "GA",
+      "clicks": 1,
+      "impressions": 2045,
+      "position": 40.14,
+      "score": 32.2,
+      "canonicalPaths": [
+        "/internet/ga/atlanta/30303",
+        "/internet/ga/atlanta/30342",
+        "/internet/ga/atlanta/30378",
+        "/internet/ga/atlanta/31126",
+        "/internet/ga/atlanta/31156"
+      ],
+      "contentTier": "verified-local"
+    },
+    {
+      "rank": 26,
+      "key": "va/iron-gate",
+      "city": "Iron Gate",
+      "state": "VA",
+      "clicks": 1,
+      "impressions": 389,
+      "position": 11.45,
+      "score": 31.1,
+      "canonicalPaths": [
+        "/internet/va/iron-gate/24448"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 27,
+      "key": "tx/el-paso",
+      "city": "El Paso",
+      "state": "TX",
+      "clicks": 1,
+      "impressions": 515,
+      "position": 32.51,
+      "score": 30.79,
+      "canonicalPaths": [
+        "/internet/tx/el-paso",
+        "/internet/tx/el-paso/79928",
+        "/internet/tx/el-paso/88520",
+        "/internet/tx/el-paso/88548",
+        "/internet/tx/el-paso/88566"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 28,
+      "key": "mn/saint-paul",
+      "city": "Saint Paul",
+      "state": "MN",
+      "clicks": 1,
+      "impressions": 1223,
+      "position": 31.54,
+      "score": 30.51,
+      "canonicalPaths": [
+        "/internet/mn/saint-paul/55102"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 29,
+      "key": "la/stonewall",
+      "city": "Stonewall",
+      "state": "LA",
+      "clicks": 2,
+      "impressions": 27,
+      "position": 8.59,
+      "score": 29.88,
+      "canonicalPaths": [
+        "/internet/la/stonewall/71078"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 30,
+      "key": "mi/detroit",
+      "city": "Detroit",
+      "state": "MI",
+      "clicks": 1,
+      "impressions": 919,
+      "position": 34.03,
+      "score": 29.85,
+      "canonicalPaths": [
+        "/internet/mi/detroit/48205",
+        "/internet/mi/detroit/48227",
+        "/internet/mi/detroit/48243",
+        "/internet/mi/detroit/48266"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 31,
+      "key": "fl/fort-lauderdale",
+      "city": "Fort Lauderdale",
+      "state": "FL",
+      "clicks": 1,
+      "impressions": 371,
+      "position": 30.78,
+      "score": 28.36,
+      "canonicalPaths": [
+        "/internet/fl/fort-lauderdale/33306",
+        "/internet/fl/fort-lauderdale/33307",
+        "/internet/fl/fort-lauderdale/33308",
+        "/internet/fl/fort-lauderdale/33312",
+        "/internet/fl/fort-lauderdale/33332",
+        "/internet/fl/fort-lauderdale/33388"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 32,
+      "key": "ca/san-francisco",
+      "city": "San Francisco",
+      "state": "CA",
+      "clicks": 0,
+      "impressions": 1764,
+      "position": 25.38,
+      "score": 28.3,
+      "canonicalPaths": [
+        "/internet/ca/san-francisco/94102",
+        "/internet/ca/san-francisco/94127",
+        "/internet/ca/san-francisco/94136"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 33,
+      "key": "pa/philadelphia",
+      "city": "Philadelphia",
+      "state": "PA",
+      "clicks": 0,
+      "impressions": 3244,
+      "position": 35.73,
+      "score": 28.09,
+      "canonicalPaths": [
+        "/internet/pa/philadelphia",
+        "/internet/pa/philadelphia/19019",
+        "/internet/pa/philadelphia/19107",
+        "/internet/pa/philadelphia/19131",
+        "/internet/pa/philadelphia/19151",
+        "/internet/pa/philadelphia/19183"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 34,
+      "key": "dc/washington",
+      "city": "Washington",
+      "state": "DC",
+      "clicks": 0,
+      "impressions": 2884,
+      "position": 38.7,
+      "score": 26.59,
+      "canonicalPaths": [
+        "/internet/dc/washington/20009",
+        "/internet/dc/washington/20016",
+        "/internet/dc/washington/20065",
+        "/internet/dc/washington/20239",
+        "/internet/dc/washington/20251",
+        "/internet/dc/washington/20261",
+        "/internet/dc/washington/20262",
+        "/internet/dc/washington/20314",
+        "/internet/dc/washington/20406",
+        "/internet/dc/washington/20410",
+        "/internet/dc/washington/20416",
+        "/internet/dc/washington/20433",
+        "/internet/dc/washington/20552"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 35,
+      "key": "mn/minneapolis",
+      "city": "Minneapolis",
+      "state": "MN",
+      "clicks": 1,
+      "impressions": 216,
+      "position": 35.4,
+      "score": 26.59,
+      "canonicalPaths": [
+        "/internet/mn/minneapolis/55416",
+        "/internet/mn/minneapolis/55442",
+        "/internet/mn/minneapolis/55468"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 36,
+      "key": "ny/brooklyn",
+      "city": "Brooklyn",
+      "state": "NY",
+      "clicks": 0,
+      "impressions": 819,
+      "position": 17.63,
+      "score": 26.32,
+      "canonicalPaths": [
+        "/internet/ny/brooklyn/11204",
+        "/internet/ny/brooklyn/11206",
+        "/internet/ny/brooklyn/11207",
+        "/internet/ny/brooklyn/11208",
+        "/internet/ny/brooklyn/11213",
+        "/internet/ny/brooklyn/11215",
+        "/internet/ny/brooklyn/11216",
+        "/internet/ny/brooklyn/11226",
+        "/internet/ny/brooklyn/11229",
+        "/internet/ny/brooklyn/11230",
+        "/internet/ny/brooklyn/11233",
+        "/internet/ny/brooklyn/11236",
+        "/internet/ny/brooklyn/11238",
+        "/internet/ny/brooklyn/11245"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 37,
+      "key": "tn/lafayette",
+      "city": "Lafayette",
+      "state": "TN",
+      "clicks": 1,
+      "impressions": 263,
+      "position": 31.57,
+      "score": 26.09,
+      "canonicalPaths": [
+        "/internet/tn/lafayette/37083"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 38,
+      "key": "fl/naples",
+      "city": "Naples",
+      "state": "FL",
+      "clicks": 1,
+      "impressions": 185,
+      "position": 36.29,
+      "score": 25.37,
+      "canonicalPaths": [
+        "/internet/fl/naples/34108",
+        "/internet/fl/naples/34110",
+        "/internet/fl/naples/34119"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 39,
+      "key": "ar/clarkedale",
+      "city": "Clarkedale",
+      "state": "AR",
+      "clicks": 1,
+      "impressions": 130,
+      "position": 11.4,
+      "score": 25.37,
+      "canonicalPaths": [
+        "/internet/ar/clarkedale/72325"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 40,
+      "key": "ny/buffalo",
+      "city": "Buffalo",
+      "state": "NY",
+      "clicks": 1,
+      "impressions": 122,
+      "position": 32.3,
+      "score": 24.84,
+      "canonicalPaths": [
+        "/internet/ny/buffalo/14202",
+        "/internet/ny/buffalo/14273",
+        "/internet/ny/buffalo/14276"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 41,
+      "key": "tx/fort-worth",
+      "city": "Fort Worth",
+      "state": "TX",
+      "clicks": 0,
+      "impressions": 1245,
+      "position": 31.52,
+      "score": 23.71,
+      "canonicalPaths": [
+        "/internet/tx/fort-worth/76101",
+        "/internet/tx/fort-worth/76102",
+        "/internet/tx/fort-worth/76111",
+        "/internet/tx/fort-worth/76122",
+        "/internet/tx/fort-worth/76150",
+        "/internet/tx/fort-worth/76161"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 42,
+      "key": "az/scottsdale",
+      "city": "Scottsdale",
+      "state": "AZ",
+      "clicks": 1,
+      "impressions": 78,
+      "position": 10.17,
+      "score": 23.36,
+      "canonicalPaths": [
+        "/internet/az/scottsdale/85251",
+        "/internet/az/scottsdale/85255",
+        "/internet/az/scottsdale/85258"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 43,
+      "key": "pr/ponce",
+      "city": "Ponce",
+      "state": "PR",
+      "clicks": 1,
+      "impressions": 80,
+      "position": 21.03,
+      "score": 23.27,
+      "canonicalPaths": [
+        "/internet/pr/ponce/00728",
+        "/internet/pr/ponce/00733"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 44,
+      "key": "wa/seattle",
+      "city": "Seattle",
+      "state": "WA",
+      "clicks": 0,
+      "impressions": 2443,
+      "position": 46.29,
+      "score": 23.11,
+      "canonicalPaths": [
+        "/internet/wa/seattle/98101",
+        "/internet/wa/seattle/98107",
+        "/internet/wa/seattle/98109",
+        "/internet/wa/seattle/98112"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 45,
+      "key": "co/colorado-springs",
+      "city": "Colorado Springs",
+      "state": "CO",
+      "clicks": 0,
+      "impressions": 641,
+      "position": 31.57,
+      "score": 23.11,
+      "canonicalPaths": [
+        "/internet/co/colorado-springs/80908",
+        "/internet/co/colorado-springs/80934"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 46,
+      "key": "va/locust-grove",
+      "city": "Locust Grove",
+      "state": "VA",
+      "clicks": 1,
+      "impressions": 69,
+      "position": 18.15,
+      "score": 22.95,
+      "canonicalPaths": [
+        "/internet/va/locust-grove/22508"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 47,
+      "key": "hi/honolulu",
+      "city": "Honolulu",
+      "state": "HI",
+      "clicks": 1,
+      "impressions": 63,
+      "position": 21.54,
+      "score": 22.63,
+      "canonicalPaths": [
+        "/internet/hi/honolulu/96838"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 48,
+      "key": "ms/meridian",
+      "city": "Meridian",
+      "state": "MS",
+      "clicks": 0,
+      "impressions": 478,
+      "position": 22.67,
+      "score": 22.59,
+      "canonicalPaths": [
+        "/internet/ms/meridian/39305"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 49,
+      "key": "tx/austin",
+      "city": "Austin",
+      "state": "TX",
+      "clicks": 0,
+      "impressions": 1301,
+      "position": 39.86,
+      "score": 22.28,
+      "canonicalPaths": [
+        "/internet/tx/austin",
+        "/internet/tx/austin/78701",
+        "/internet/tx/austin/78729",
+        "/internet/tx/austin/78741",
+        "/internet/tx/austin/78767",
+        "/internet/tx/austin/78773"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 50,
+      "key": "mn/saint-michael",
+      "city": "Saint Michael",
+      "state": "MN",
+      "clicks": 1,
+      "impressions": 62,
+      "position": 7.6,
+      "score": 21.95,
+      "canonicalPaths": [
+        "/internet/mn/saint-michael/55376"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 51,
+      "key": "sc/greenville",
+      "city": "Greenville",
+      "state": "SC",
+      "clicks": 1,
+      "impressions": 51,
+      "position": 21.25,
+      "score": 21.91,
+      "canonicalPaths": [
+        "/internet/sc/greenville/29615"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 52,
+      "key": "va/fairfax",
+      "city": "Fairfax",
+      "state": "VA",
+      "clicks": 1,
+      "impressions": 58,
+      "position": 31.83,
+      "score": 21.77,
+      "canonicalPaths": [
+        "/internet/va/fairfax/22030",
+        "/internet/va/fairfax/22036",
+        "/internet/va/fairfax/22037"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 53,
+      "key": "pa/pittsburgh",
+      "city": "Pittsburgh",
+      "state": "PA",
+      "clicks": 0,
+      "impressions": 1174,
+      "position": 36.95,
+      "score": 21.75,
+      "canonicalPaths": [
+        "/internet/pa/pittsburgh/15201",
+        "/internet/pa/pittsburgh/15208",
+        "/internet/pa/pittsburgh/15215",
+        "/internet/pa/pittsburgh/15221",
+        "/internet/pa/pittsburgh/15234",
+        "/internet/pa/pittsburgh/15238",
+        "/internet/pa/pittsburgh/15255",
+        "/internet/pa/pittsburgh/15275"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 54,
+      "key": "ok/oklahoma-city",
+      "city": "Oklahoma City",
+      "state": "OK",
+      "clicks": 0,
+      "impressions": 422,
+      "position": 22.33,
+      "score": 21.67,
+      "canonicalPaths": [
+        "/internet/ok/oklahoma-city/73116"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 55,
+      "key": "ca/fresno",
+      "city": "Fresno",
+      "state": "CA",
+      "clicks": 0,
+      "impressions": 524,
+      "position": 29.8,
+      "score": 21.63,
+      "canonicalPaths": [
+        "/internet/ca/fresno",
+        "/internet/ca/fresno/93721",
+        "/internet/ca/fresno/93729"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 56,
+      "key": "in/indianapolis",
+      "city": "Indianapolis",
+      "state": "IN",
+      "clicks": 0,
+      "impressions": 1465,
+      "position": 35.73,
+      "score": 21.35,
+      "canonicalPaths": [
+        "/internet/in/indianapolis",
+        "/internet/in/indianapolis/46203",
+        "/internet/in/indianapolis/46222"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 57,
+      "key": "la/alexandria",
+      "city": "Alexandria",
+      "state": "LA",
+      "clicks": 1,
+      "impressions": 42,
+      "position": 10.43,
+      "score": 21.27,
+      "canonicalPaths": [
+        "/internet/la/alexandria/71301"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 58,
+      "key": "tx/lubbock",
+      "city": "Lubbock",
+      "state": "TX",
+      "clicks": 1,
+      "impressions": 46,
+      "position": 35.61,
+      "score": 21.11,
+      "canonicalPaths": [
+        "/internet/tx/lubbock/79401",
+        "/internet/tx/lubbock/79424"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 59,
+      "key": "oh/youngstown",
+      "city": "Youngstown",
+      "state": "OH",
+      "clicks": 1,
+      "impressions": 45,
+      "position": 39.82,
+      "score": 21.05,
+      "canonicalPaths": [
+        "/internet/oh/youngstown/44502",
+        "/internet/oh/youngstown/44515"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 60,
+      "key": "mi/ann-arbor",
+      "city": "Ann Arbor",
+      "state": "MI",
+      "clicks": 1,
+      "impressions": 44,
+      "position": 32.41,
+      "score": 20.98,
+      "canonicalPaths": [
+        "/internet/mi/ann-arbor/48105",
+        "/internet/mi/ann-arbor/48109"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 61,
+      "key": "pa/scranton",
+      "city": "Scranton",
+      "state": "PA",
+      "clicks": 1,
+      "impressions": 43,
+      "position": 46.56,
+      "score": 20.92,
+      "canonicalPaths": [
+        "/internet/pa/scranton/18505",
+        "/internet/pa/scranton/18508"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 62,
+      "key": "pr/dorado",
+      "city": "Dorado",
+      "state": "PR",
+      "clicks": 1,
+      "impressions": 37,
+      "position": 8.76,
+      "score": 20.87,
+      "canonicalPaths": [
+        "/internet/pr/dorado/00646"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 63,
+      "key": "al/mobile",
+      "city": "Mobile",
+      "state": "AL",
+      "clicks": 1,
+      "impressions": 33,
+      "position": 30.94,
+      "score": 20.17,
+      "canonicalPaths": [
+        "/internet/al/mobile/36608",
+        "/internet/al/mobile/36690"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 64,
+      "key": "ny/bronx",
+      "city": "Bronx",
+      "state": "NY",
+      "clicks": 0,
+      "impressions": 327,
+      "position": 29.01,
+      "score": 19.99,
+      "canonicalPaths": [
+        "/internet/ny/bronx/10457"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 65,
+      "key": "fl/parrish",
+      "city": "Parrish",
+      "state": "FL",
+      "clicks": 1,
+      "impressions": 20,
+      "position": 10,
+      "score": 18.98,
+      "canonicalPaths": [
+        "/internet/fl/parrish/34219"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 66,
+      "key": "fl/sarasota",
+      "city": "Sarasota",
+      "state": "FL",
+      "clicks": 1,
+      "impressions": 19,
+      "position": 8.89,
+      "score": 18.83,
+      "canonicalPaths": [
+        "/internet/fl/sarasota/34232"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 67,
+      "key": "wa/wenatchee",
+      "city": "Wenatchee",
+      "state": "WA",
+      "clicks": 1,
+      "impressions": 19,
+      "position": 18.68,
+      "score": 18.83,
+      "canonicalPaths": [
+        "/internet/wa/wenatchee/98801"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 68,
+      "key": "il/peoria",
+      "city": "Peoria",
+      "state": "IL",
+      "clicks": 0,
+      "impressions": 582,
+      "position": 71.49,
+      "score": 18.37,
+      "canonicalPaths": [
+        "/internet/il/peoria/61614",
+        "/internet/il/peoria/61654"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 69,
+      "key": "ky/adolphus",
+      "city": "Adolphus",
+      "state": "KY",
+      "clicks": 1,
+      "impressions": 16,
+      "position": 8.56,
+      "score": 18.33,
+      "canonicalPaths": [
+        "/internet/ky/adolphus/42120"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 70,
+      "key": "ut/salt-lake-city",
+      "city": "Salt Lake City",
+      "state": "UT",
+      "clicks": 0,
+      "impressions": 289,
+      "position": 29.63,
+      "score": 18.2,
+      "canonicalPaths": [
+        "/internet/ut/salt-lake-city/84120",
+        "/internet/ut/salt-lake-city/84127",
+        "/internet/ut/salt-lake-city/84140",
+        "/internet/ut/salt-lake-city/84143",
+        "/internet/ut/salt-lake-city/84157"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 71,
+      "key": "va/richmond",
+      "city": "Richmond",
+      "state": "VA",
+      "clicks": 0,
+      "impressions": 238,
+      "position": 28.97,
+      "score": 18.18,
+      "canonicalPaths": [
+        "/internet/va/richmond/23232"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 72,
+      "key": "la/gramercy",
+      "city": "Gramercy",
+      "state": "LA",
+      "clicks": 1,
+      "impressions": 16,
+      "position": 36.25,
+      "score": 18.17,
+      "canonicalPaths": [
+        "/internet/la/gramercy/70052"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 73,
+      "key": "ks/wichita",
+      "city": "Wichita",
+      "state": "KS",
+      "clicks": 0,
+      "impressions": 230,
+      "position": 22.84,
+      "score": 18,
+      "canonicalPaths": [
+        "/internet/ks/wichita/67208",
+        "/internet/ks/wichita/67219"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 74,
+      "key": "ky/lexington",
+      "city": "Lexington",
+      "state": "KY",
+      "clicks": 0,
+      "impressions": 230,
+      "position": 19.86,
+      "score": 18,
+      "canonicalPaths": [
+        "/internet/ky/lexington/40523",
+        "/internet/ky/lexington/40588",
+        "/internet/ky/lexington/40590",
+        "/internet/ky/lexington/40593"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 75,
+      "key": "pa/reading",
+      "city": "Reading",
+      "state": "PA",
+      "clicks": 1,
+      "impressions": 15,
+      "position": 7.87,
+      "score": 18,
+      "canonicalPaths": [
+        "/internet/pa/reading/19607"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 76,
+      "key": "nc/charlotte",
+      "city": "Charlotte",
+      "state": "NC",
+      "clicks": 0,
+      "impressions": 239,
+      "position": 8.89,
+      "score": 17.96,
+      "canonicalPaths": [
+        "/internet/nc/charlotte/28208",
+        "/internet/nc/charlotte/28233",
+        "/internet/nc/charlotte/28273",
+        "/internet/nc/charlotte/28275",
+        "/internet/nc/charlotte/28278",
+        "/internet/nc/charlotte/28296"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 77,
+      "key": "al/pike-road",
+      "city": "Pike Road",
+      "state": "AL",
+      "clicks": 1,
+      "impressions": 14,
+      "position": 22.21,
+      "score": 17.95,
+      "canonicalPaths": [
+        "/internet/al/pike-road/36064"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 78,
+      "key": "oh/cincinnati",
+      "city": "Cincinnati",
+      "state": "OH",
+      "clicks": 0,
+      "impressions": 361,
+      "position": 32.74,
+      "score": 17.81,
+      "canonicalPaths": [
+        "/internet/oh/cincinnati/45201",
+        "/internet/oh/cincinnati/45208"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 79,
+      "key": "fl/bowling-green",
+      "city": "Bowling Green",
+      "state": "FL",
+      "clicks": 1,
+      "impressions": 13,
+      "position": 9.92,
+      "score": 17.74,
+      "canonicalPaths": [
+        "/internet/fl/bowling-green/33834"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 80,
+      "key": "pa/hazleton",
+      "city": "Hazleton",
+      "state": "PA",
+      "clicks": 1,
+      "impressions": 13,
+      "position": 10.62,
+      "score": 17.74,
+      "canonicalPaths": [
+        "/internet/pa/hazleton/18201"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 81,
+      "key": "wv/belle",
+      "city": "Belle",
+      "state": "WV",
+      "clicks": 1,
+      "impressions": 13,
+      "position": 24.62,
+      "score": 17.74,
+      "canonicalPaths": [
+        "/internet/wv/belle/25015"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 82,
+      "key": "wa/milton",
+      "city": "Milton",
+      "state": "WA",
+      "clicks": 1,
+      "impressions": 12,
+      "position": 8.58,
+      "score": 17.52,
+      "canonicalPaths": [
+        "/internet/wa/milton/98354"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 83,
+      "key": "va/max-meadows",
+      "city": "Max Meadows",
+      "state": "VA",
+      "clicks": 1,
+      "impressions": 12,
+      "position": 16.5,
+      "score": 17.52,
+      "canonicalPaths": [
+        "/internet/va/max-meadows/24360"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 84,
+      "key": "va/fincastle",
+      "city": "Fincastle",
+      "state": "VA",
+      "clicks": 0,
+      "impressions": 207,
+      "position": 15.69,
+      "score": 17.47,
+      "canonicalPaths": [
+        "/internet/va/fincastle/24090"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 85,
+      "key": "az/tucson",
+      "city": "Tucson",
+      "state": "AZ",
+      "clicks": 0,
+      "impressions": 201,
+      "position": 24.09,
+      "score": 17.33,
+      "canonicalPaths": [
+        "/internet/az/tucson/85745"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 86,
+      "key": "pa/summit-hill",
+      "city": "Summit Hill",
+      "state": "PA",
+      "clicks": 1,
+      "impressions": 11,
+      "position": 9.82,
+      "score": 17.28,
+      "canonicalPaths": [
+        "/internet/pa/summit-hill/18250"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 87,
+      "key": "ne/lincoln",
+      "city": "Lincoln",
+      "state": "NE",
+      "clicks": 0,
+      "impressions": 195,
+      "position": 27.39,
+      "score": 17.18,
+      "canonicalPaths": [
+        "/internet/ne/lincoln/68517"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 88,
+      "key": "tn/knoxville",
+      "city": "Knoxville",
+      "state": "TN",
+      "clicks": 0,
+      "impressions": 379,
+      "position": 41.3,
+      "score": 17.14,
+      "canonicalPaths": [
+        "/internet/tn/knoxville/37914",
+        "/internet/tn/knoxville/37917"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 89,
+      "key": "co/fort-collins",
+      "city": "Fort Collins",
+      "state": "CO",
+      "clicks": 0,
+      "impressions": 190,
+      "position": 29.12,
+      "score": 17.05,
+      "canonicalPaths": [
+        "/internet/co/fort-collins/80523"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 90,
+      "key": "wv/charleston",
+      "city": "Charleston",
+      "state": "WV",
+      "clicks": 0,
+      "impressions": 364,
+      "position": 44.09,
+      "score": 17.02,
+      "canonicalPaths": [
+        "/internet/wv/charleston/25302",
+        "/internet/wv/charleston/25311",
+        "/internet/wv/charleston/25334",
+        "/internet/wv/charleston/25339"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 91,
+      "key": "id/blanchard",
+      "city": "Blanchard",
+      "state": "ID",
+      "clicks": 1,
+      "impressions": 10,
+      "position": 8.6,
+      "score": 17.02,
+      "canonicalPaths": [
+        "/internet/id/blanchard/83804"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 92,
+      "key": "pr/san-juan",
+      "city": "San Juan",
+      "state": "PR",
+      "clicks": 0,
+      "impressions": 196,
+      "position": 17.94,
+      "score": 16.96,
+      "canonicalPaths": [
+        "/internet/pr/san-juan/00920",
+        "/internet/pr/san-juan/00925",
+        "/internet/pr/san-juan/00926",
+        "/internet/pr/san-juan/00940"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 93,
+      "key": "va/virginia-beach",
+      "city": "Virginia Beach",
+      "state": "VA",
+      "clicks": 0,
+      "impressions": 352,
+      "position": 37.9,
+      "score": 16.93,
+      "canonicalPaths": [
+        "/internet/va/virginia-beach",
+        "/internet/va/virginia-beach/23457"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 94,
+      "key": "va/keswick",
+      "city": "Keswick",
+      "state": "VA",
+      "clicks": 1,
+      "impressions": 10,
+      "position": 7.8,
+      "score": 16.92,
+      "canonicalPaths": [
+        "/internet/va/keswick/22947"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 95,
+      "key": "id/ashton",
+      "city": "Ashton",
+      "state": "ID",
+      "clicks": 1,
+      "impressions": 9,
+      "position": 8.44,
+      "score": 16.73,
+      "canonicalPaths": [
+        "/internet/id/ashton/83420"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 96,
+      "key": "ca/torrance",
+      "city": "Torrance",
+      "state": "CA",
+      "clicks": 1,
+      "impressions": 9,
+      "position": 9.67,
+      "score": 16.73,
+      "canonicalPaths": [
+        "/internet/ca/torrance/90503"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 97,
+      "key": "az/green-valley",
+      "city": "Green Valley",
+      "state": "AZ",
+      "clicks": 1,
+      "impressions": 9,
+      "position": 13.89,
+      "score": 16.73,
+      "canonicalPaths": [
+        "/internet/az/green-valley/85614"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 98,
+      "key": "wv/eglon",
+      "city": "Eglon",
+      "state": "WV",
+      "clicks": 1,
+      "impressions": 9,
+      "position": 15.11,
+      "score": 16.73,
+      "canonicalPaths": [
+        "/internet/wv/eglon/26716"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 99,
+      "key": "wv/morgantown",
+      "city": "Morgantown",
+      "state": "WV",
+      "clicks": 0,
+      "impressions": 177,
+      "position": 27.31,
+      "score": 16.72,
+      "canonicalPaths": [
+        "/internet/wv/morgantown/26503"
+      ],
+      "contentTier": "concise"
+    },
+    {
+      "rank": 100,
+      "key": "ks/tribune",
+      "city": "Tribune",
+      "state": "KS",
+      "clicks": 0,
+      "impressions": 177,
+      "position": 13.07,
+      "score": 16.72,
+      "canonicalPaths": [
+        "/internet/ks/tribune/67879"
+      ],
+      "contentTier": "concise"
+    }
+  ],
+  "localSources": [
+    {
+      "markets": [
+        "tx/houston"
+      ],
+      "url": "https://broadband.harriscountytx.gov/Digital-Access",
+      "checkedAt": "2026-12-06",
+      "supports": "County lists digital-navigation services, enrollment support and named library locations; no eligibility or coverage guarantee."
+    },
+    {
+      "markets": [
+        "az/chandler"
+      ],
+      "url": "https://www.chandleraz.gov/government/departments/development-services/telecommunications-and-utility-franchise/fiber-to-the-home",
+      "checkedAt": "2026-12-06",
+      "supports": "City explains open-access operators, retail ISPs, HOA/private-street approvals and address-dependent ordering."
+    },
+    {
+      "markets": [
+        "ny/new-york"
+      ],
+      "url": "https://home4.nyc.gov/site/hpd/services-and-information/broadband-development-projects.page",
+      "checkedAt": "2026-12-06",
+      "supports": "HPD describes covered housing developments, exceptions, no-additional-cost tenant broadband and the ability to offer separate paid service."
+    },
+    {
+      "markets": [
+        "ky/louisville"
+      ],
+      "url": "https://www.lfpl.org/services",
+      "checkedAt": "2026-12-06",
+      "supports": "Library states that computer workstations and Wi-Fi provide free internet access at every location. No home service or hotspot loan is inferred.",
+      "browserVerifiedAt": "2026-12-06"
+    },
+    {
+      "markets": [
+        "oh/columbus"
+      ],
+      "url": "https://www.connectcentralohio.com/affordable-internet/",
+      "checkedAt": "2026-12-06",
+      "supports": "Local program operator publishes Columbus options, eligibility guidance and an explicit ACP-ended notice.",
+      "browserVerifiedAt": "2026-12-06"
+    },
+    {
+      "markets": [
+        "nc/pleasant-hill"
+      ],
+      "url": "https://www.ncbroadband.gov/data-resources",
+      "checkedAt": "2026-12-06",
+      "supports": "State explains NC OneMap broadband data. Separate dashboard source documents grant-award status; no county is inferred for an ambiguous place name."
+    },
+    {
+      "markets": [
+        "co/denver"
+      ],
+      "url": "https://www.denverlibrary.org/free-and-lowcost-tech-resources-denver",
+      "checkedAt": "2026-12-06",
+      "supports": "Library's July 2026 guide lists low-cost home resources, public access and DPLWireless at library sites/parking lots."
+    },
+    {
+      "markets": [
+        "fl/miami"
+      ],
+      "url": "https://mdpls.libnet.info/tablets",
+      "checkedAt": "2026-12-06",
+      "supports": "Library specifies built-in wireless connectivity, one kit per cardholder and borrowing/renewal conditions. No permanent broadband coverage is inferred."
+    },
+    {
+      "markets": [
+        "tx/dallas"
+      ],
+      "url": "https://dallascityhall.com/departments/community-empowerment/digital-equity/Pages/Digital-Navigators.aspx",
+      "checkedAt": "2026-12-06",
+      "supports": "City describes qualifying residents, enrollment assistance and named neighborhood support locations."
+    },
+    {
+      "markets": [
+        "fl/orlando"
+      ],
+      "url": "https://www.orlando.gov/Our-Government/Orlando-plans-for-a-future-ready-city/Checkout-a-Hotspot-Laptop-or-Tablet",
+      "checkedAt": "2026-12-06",
+      "supports": "City specifies residency, postal-boundary caveat, address-check link, required proof and short-term borrowing."
+    },
+    {
+      "markets": [
+        "tn/nashville"
+      ],
+      "url": "https://www.nashville.gov/departments/information-technology-services/digital-skillslink/services",
+      "checkedAt": "2026-12-06",
+      "supports": "Metro describes local nonprofit assistance categories and links to its resource map; it is not a live coverage map."
+    },
+    {
+      "markets": [
+        "ca/los-angeles"
+      ],
+      "url": "https://getconnected.lacity.gov/community-connectivity",
+      "checkedAt": "2026-12-06",
+      "supports": "City publishes Crenshaw Corridor existing/future public Wi-Fi locations. No ongoing pilot duration or in-home service is assumed."
+    },
+    {
+      "markets": [
+        "il/chicago"
+      ],
+      "url": "https://www.cps.edu/strategic-initiatives/chicago-connected/chicago-connected-faq/",
+      "checkedAt": "2026-12-06",
+      "supports": "CPS FAQ explicitly closes new enrollment for SY26–27, limits continuation to existing families and prohibits transferring codes. Time-sensitive: recheck before publication."
+    },
+    {
+      "markets": [
+        "nc/greensboro"
+      ],
+      "url": "https://library.greensboro-nc.gov/locations/central-library",
+      "checkedAt": "2026-12-06",
+      "supports": "City library page and browser confirm public internet computers, computer lab and training. No home service or take-home device is promised.",
+      "browserVerifiedAt": "2026-12-06"
+    },
+    {
+      "markets": [
+        "nv/las-vegas"
+      ],
+      "url": "https://thelibrarydistrict.org/getcarded/",
+      "checkedAt": "2026-12-06",
+      "supports": "Library distinguishes Instant eCard and physical-item borrowing and lists hotspot limits; no stock or universal eligibility promise."
+    },
+    {
+      "markets": [
+        "id/boise"
+      ],
+      "url": "https://www.quantumfiber.com/local/id/boise",
+      "checkedAt": "2026-12-06",
+      "supports": "Carrier page states limited location availability, payment requirements and introductory Wi-Fi inclusion. No prices, coverage percentage or dealer affiliation asserted."
+    },
+    {
+      "markets": [
+        "tx/san-antonio"
+      ],
+      "url": "https://www.sa.gov/Directory/Initiatives/ARPA/Programs/Digital-Connectivity",
+      "checkedAt": "2026-12-06",
+      "supports": "City describes joint city/county solicitation and targeted census tracts; no project completion or blanket coverage inferred."
+    },
+    {
+      "markets": [
+        "oh/cleveland"
+      ],
+      "url": "https://www.clevelandohio.gov/digital-inclusion",
+      "checkedAt": "2026-12-06",
+      "supports": "City identifies Canopy/DigitalC and affordability resources. Directory rate figures deliberately not repeated; carrier confirmation required."
+    },
+    {
+      "markets": [
+        "fl/tampa"
+      ],
+      "url": "https://digital.hcplc.org/books/hotspots",
+      "checkedAt": "2026-12-06",
+      "supports": "Library lists named Tampa branches and resident-card, age and loan rules. No device stock or permanent service promise."
+    },
+    {
+      "markets": [
+        "ca/san-jose"
+      ],
+      "url": "https://www.sjpl.org/sjaccess/",
+      "checkedAt": "2026-12-06",
+      "supports": "Current library page links free Wi-Fi and digital skills. Do not repeat cached hotspot/device loan promises or stale program statistics."
+    },
+    {
+      "markets": [
+        "ok/tulsa"
+      ],
+      "url": "https://www.tulsalibrary.org/using-the-library",
+      "checkedAt": "2026-12-06",
+      "supports": "Library documents public computer and Wi-Fi access, card/visitor rules and separate wireless conditions; no current take-home hotspot promise."
+    },
+    {
+      "markets": [
+        "nc/raleigh"
+      ],
+      "url": "https://raleighnc.gov/parks-and-recreation/services/active-adult-program/digital-inclusion-programs",
+      "checkedAt": "2026-12-06",
+      "supports": "City's September 2026 page describes adult classes, registration and Tech Refresh's completion prerequisite; not a broadband benefit."
+    },
+    {
+      "markets": [
+        "az/phoenix"
+      ],
+      "url": "https://www.att.com/local/fiber/arizona/phoenix",
+      "checkedAt": "2026-12-06",
+      "supports": "Carrier explicitly limits fiber to parts of Phoenix and states address, payment and promotional conditions. No price or citywide coverage copied."
+    },
+    {
+      "markets": [
+        "ne/omaha"
+      ],
+      "url": "https://omahalibrary.org/technology-services/",
+      "checkedAt": "2026-12-06",
+      "supports": "Library documents public computers, branch Wi-Fi and OPL-Wifi network. Address-review steps are editorial purchasing advice, not a local coverage claim."
+    },
+    {
+      "markets": [
+        "ga/atlanta"
+      ],
+      "url": "https://gfiber.com/cities/atlanta/apartments/?neighborhood=all",
+      "checkedAt": "2026-12-06",
+      "supports": "Carrier directory distinguishes apartment search, buildings without fiber and future-interest/update forms; no building's readiness or dealer relationship asserted."
+    },
+    {
+      "markets": [
+        "nc/pleasant-hill"
+      ],
+      "url": "https://www.ncbroadband.gov/dashboard",
+      "checkedAt": "2026-12-06",
+      "supports": "State grant dashboard distinguishes award funding and project status from address-level ordering."
+    },
+    {
+      "markets": [
+        "va/iron-gate"
+      ],
+      "url": "https://law.lis.virginia.gov/charters/iron-gate/",
+      "checkedAt": "2026-12-06",
+      "supports": "Iron Gate is in Alleghany County. No inference about carrier coverage."
+    },
+    {
+      "markets": [
+        "ca/san-francisco"
+      ],
+      "url": "https://www.sfusd.edu/learning/resources-learning/technology-resources-families/family-technology-information-internet-access",
+      "checkedAt": "2026-12-06",
+      "supports": "School district identifies Fiber to Housing and directs residents to check participating properties."
+    },
+    {
+      "markets": [
+        "pa/philadelphia"
+      ],
+      "url": "https://www.phila.gov/documents/digital-navigator-flyers/",
+      "checkedAt": "2026-12-06",
+      "supports": "City Digital Navigator resources help with internet and technology; no guaranteed benefit."
+    },
+    {
+      "markets": [
+        "wa/seattle"
+      ],
+      "url": "https://www.seattle.gov/tech/internet-and-devices/low-cost-internet",
+      "checkedAt": "2026-12-06",
+      "supports": "City-maintained affordability resources have program-specific eligibility."
+    },
+    {
+      "markets": [
+        "tx/austin"
+      ],
+      "url": "https://www.traviscountytx.gov/bdep/resource-for-digital-needs",
+      "checkedAt": "2026-12-06",
+      "supports": "County digital-needs resources include internet assistance."
+    },
+    {
+      "markets": [
+        "pr/ponce",
+        "pr/dorado",
+        "pr/san-juan"
+      ],
+      "url": "https://pe.usps.com/TEXT/pub28/pub28api_008.htm",
+      "checkedAt": "2026-12-06",
+      "supports": "Puerto Rico address formats can require urbanization information to distinguish locations. Postal recognition is not serviceability."
+    },
+    {
+      "markets": [
+        "wa/wenatchee"
+      ],
+      "url": "https://www.chelanpud.org/my-pud-services/residential-services/fiber-optics",
+      "checkedAt": "2026-12-06",
+      "supports": "PUD explains network availability checks and selecting a retail internet provider."
+    },
+    {
+      "markets": [
+        "va/fairfax"
+      ],
+      "url": "https://www.fairfaxva.gov/Government/About-the-City",
+      "checkedAt": "2026-12-06",
+      "supports": "Fairfax City is an independent Virginia city; postal label does not establish coverage."
+    },
+    {
+      "markets": [
+        "nc/charlotte"
+      ],
+      "url": "https://www.charlottenc.gov/Growth-and-Development/Smart-Charlotte/Access-Charlotte",
+      "checkedAt": "2026-12-06",
+      "supports": "City describes Access Charlotte and digital navigation; no blanket eligibility claim."
+    },
+    {
+      "markets": [
+        "va/fincastle"
+      ],
+      "url": "https://www.botetourtva.gov/680/Internet-Service-Providers",
+      "checkedAt": "2026-12-06",
+      "supports": "County points residents to ISPs for current location availability."
+    },
+    {
+      "markets": [
+        "va/fincastle"
+      ],
+      "url": "https://www.botetourtva.gov/333/History",
+      "checkedAt": "2026-12-06",
+      "supports": "Fincastle is Botetourt County seat."
+    },
+    {
+      "markets": [
+        "co/fort-collins"
+      ],
+      "url": "https://fcconnexion.com/residential/how-to-get-connexion/",
+      "checkedAt": "2026-12-06",
+      "supports": "Municipal service has separate ordering guidance for detached homes and multifamily properties. No partnership or widget inclusion claim."
+    },
+    {
+      "markets": [
+        "va/keswick"
+      ],
+      "url": "https://www.albemarle.org/government/human-services/broadband-office/access",
+      "checkedAt": "2026-12-06",
+      "supports": "County provides broadband expansion information and a project contact; no completed-coverage claim."
+    },
+    {
+      "markets": [
+        "wa/milton"
+      ],
+      "url": "https://www.miltonwa.gov/DocumentCenter/View/4392/2024-PROS-Plan",
+      "checkedAt": "2026-12-06",
+      "supports": "City document identifies Milton as spanning King and Pierce counties."
+    },
+    {
+      "markets": [
+        "ks/tribune"
+      ],
+      "url": "https://www.kansashistory.gov/geog/geog_counties/view/county%3AGL",
+      "checkedAt": "2026-12-06",
+      "supports": "State historical society identifies Tribune as Greeley County seat."
+    },
+    {
+      "markets": [
+        "pa/pittsburgh"
+      ],
+      "url": "https://www.pittsburghpa.gov/Business-Development/Digital-Equity-In-Pittsburgh",
+      "checkedAt": "2026-12-06",
+      "supports": "City digital-equity resource describes local connectivity, device and training support."
+    }
+  ],
+  "generalSources": [
+    {
+      "url": "https://help.bdc.fcc.gov/hc/en-us/articles/10476040597787-How-to-Submit-an-Availability-Challenge",
+      "supports": "Reported map availability is distinct from successful carrier ordering; location review and challenge guidance."
+    },
+    {
+      "url": "https://docs.fcc.gov/public/attachments/DOC-401799A1.pdf",
+      "supports": "Consumer-label fields help compare pricing, introductory terms, speeds and data policies."
+    }
+  ],
+  "editorialNote": "Top 25 markets have source-linked local content, checked December 6, 2026. Remaining 75 retain short individually written advice, not implied local infrastructure or demographic research. First-party resource links are informational, not endorsement, partnership, universal eligibility or live availability claims. Current 2026–27 CPS enrollment restrictions are explicit; no expired ACP benefit or historical device-loan promise is advertised."
+}
