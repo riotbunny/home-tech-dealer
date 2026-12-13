@@ -1,6 +1,7 @@
 import React from 'react';
 import { Home, ChevronRight } from 'lucide-react';
 import { createCitySlug } from '../data/usCitiesData';
+import { normalizeStateCode } from '../services/geoLocation';
 
 export function BreadcrumbNav({ routeData, onNavigate }) {
   if (!routeData) return null;
@@ -38,7 +39,7 @@ export function BreadcrumbNav({ routeData, onNavigate }) {
     crumbs.push({ label: `${cityName}, ${stateCode}`, path: routeData.canonicalPath, active: true });
   } else {
     // Standard City / ZIP vector
-    crumbs.push({ label: stateName, path: `/internet/${stateCode.toLowerCase()}` });
+    crumbs.push({ label: stateName, path: normalizeStateCode(stateCode) ? `/internet/${stateCode.toLowerCase()}` : '/#state-directory' });
     crumbs.push({ label: cityName, path: `/internet/${stateCode.toLowerCase()}/${citySlug}` });
     if (zip) {
       crumbs.push({ label: `ZIP ${zip}`, path: routeData.canonicalPath || `/internet/${stateCode.toLowerCase()}/${citySlug}/${zip}`, active: true });
@@ -46,6 +47,7 @@ export function BreadcrumbNav({ routeData, onNavigate }) {
   }
 
   const handleLinkClick = (e, path) => {
+    if (path?.includes('#')) return; // Let real fragment links navigate normally.
     if (onNavigate && path && path !== '#') {
       e.preventDefault();
       onNavigate(path);

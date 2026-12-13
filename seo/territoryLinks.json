@@ -1,0 +1,38 @@
+[
+  {
+    "label": "Washington, DC",
+    "path": "/internet/dc/washington/20001"
+  },
+  {
+    "label": "Puerto Rico",
+    "path": "/internet/pr/adjuntas/00601"
+  },
+  {
+    "label": "U.S. Virgin Islands",
+    "path": "/internet/vi/christiansted/00820"
+  },
+  {
+    "label": "American Samoa",
+    "path": "/internet/as/pago-pago/96799"
+  },
+  {
+    "label": "Guam",
+    "path": "/internet/gu/agana-heights/96919"
+  },
+  {
+    "label": "Palau",
+    "path": "/internet/pw/palau/96940"
+  },
+  {
+    "label": "Federated States of Micronesia",
+    "path": "/internet/fm/chuuk/96942"
+  },
+  {
+    "label": "Northern Mariana Islands",
+    "path": "/internet/mp/rota/96951"
+  },
+  {
+    "label": "Marshall Islands",
+    "path": "/internet/mh/ebeye/96970"
+  }
+]

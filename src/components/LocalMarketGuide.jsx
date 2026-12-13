@@ -1,6 +1,6 @@
 import React from 'react';
 import { PhoneCall } from 'lucide-react';
-import { CURATED_CITIES, createCitySlug } from '../data/usCitiesData';
+import { CURATED_CITIES, POPULAR_CARRIER_HUBS, createCitySlug } from '../data/usCitiesData';
 import { getLocalGuide } from '../data/localGuides';
 import { DEFAULT_PHONE_NUMBER } from '../services/catalogService';
 import { getComparisonGuide } from '../data/comparisonGuides';
@@ -10,6 +10,7 @@ export function LocalMarketGuide({ widgetMode = false, routeData, cityName = '',
   const comparison = getComparisonGuide(routeData);
   const profile = comparison || getLocalGuide(cityName, state);
   const nearby = CURATED_CITIES.filter(c => c.state === state && c.city.toLowerCase() !== cityName.toLowerCase()).slice(0, 6);
+  const providerGuides = POPULAR_CARRIER_HUBS.filter(c=>c.state===state&&c.city.toLowerCase()===cityName.toLowerCase());
   const questions = profile?.questions || ['Which carriers can take an order at my exact address?', 'What are the monthly price, equipment fees and contract terms?', 'Is self-installation possible, or is a technician appointment needed?'];
   return <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-slate-200">
     <h2 className="text-2xl font-bold text-slate-900">{comparison ? comparison.title : <>Internet ordering guide for {area}{zip ? ` ${zip}` : ''}</>}</h2>
@@ -37,6 +38,7 @@ export function LocalMarketGuide({ widgetMode = false, routeData, cityName = '',
       <h3 className="font-bold">Explore other {state} city guides</h3>
       <div className="flex flex-wrap gap-3 mt-3">{nearby.map(c => <a className="text-blue-700 underline" key={`${c.city}-${c.zip}`} href={`/internet/${c.state.toLowerCase()}/${createCitySlug(c.city)}`}>{c.city}, {c.state}</a>)}</div>
       <a className="inline-block mt-4 text-blue-700 underline" href={`/internet/${state.toLowerCase()}`}>View the {state} directory</a>
+      {providerGuides.length>0&&<div className="flex flex-wrap gap-3 mt-3">{providerGuides.map(c=><a className="text-blue-700 underline" key={c.carrierId} href={`/providers/${c.carrierId}/${createCitySlug(c.city,c.state)}`}>{c.name} buying guide for {c.city}</a>)}</div>}
     </nav>}
   </section>;
 }

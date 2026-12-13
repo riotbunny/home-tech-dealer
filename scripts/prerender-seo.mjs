@@ -1,9 +1,11 @@
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import { CURATED_CITIES, US_STATES, POPULAR_CARRIER_HUBS, createCitySlug, resolveLocationRoute } from '../src/data/usCitiesData.js';
+import { CURATED_CITIES, US_STATES, POPULAR_COMPARISONS, POPULAR_CARRIER_HUBS, createCitySlug, resolveLocationRoute } from '../src/data/usCitiesData.js';
 import { LOCAL_GUIDES, getLocalGuide } from '../src/data/localGuides.js';
 import { getPageMetadata, getPageSchema } from '../src/services/seoMetadata.js';
 import { getComparisonGuide } from '../src/data/comparisonGuides.js';
+import { buildMarketDirectories, directoryGroups, hasPublishedStateHub } from '../src/services/marketDirectory.js';
+import territoryLinks from '../seo/territoryLinks.json' with {type:'json'};
 
 const base = await readFile('dist/index.html', 'utf8');
 // Unrendered routes must not inherit the homepage's canonical annotation.
@@ -14,6 +16,7 @@ const paths = new Set(['/', ...US_STATES.map(s => `/internet/${s.code.toLowerCas
 // These national provider URLs already resolve and appear in Search Console.
 // Give them their own initial canonical instead of the generic SPA fallback.
 for (const provider of POPULAR_CARRIER_HUBS) paths.add(`/providers/${provider.carrierId}`);
+const publishedPaths = new Set();
 // Render every published sitemap destination, not just the curated priority set.
 // Keep the sitemap and routing data as the source of truth; do not invent URLs.
 for (const file of (await readdir('public')).filter(name => /^sitemap-.+\.xml$/.test(name)).sort()) {
@@ -24,7 +27,22 @@ for (const file of (await readdir('public')).filter(name => /^sitemap-.+\.xml$/.
       throw new Error(`Unexpected sitemap destination in ${file}: ${value}`);
     }
     paths.add(url.pathname);
+    publishedPaths.add(url.pathname);
   }
+}
+const directories=buildMarketDirectories(publishedPaths);
+await mkdir('dist/market-directory',{recursive:true});
+await Promise.all(Object.entries(directories).map(([state,cities])=>writeFile(`dist/market-directory/${state}.json`,JSON.stringify(cities))));
+
+function renderPublishedLinks(data) {
+  const state=data?.state?.toLowerCase();
+  if(!state||state==='usa')return '';
+  const hasHub=hasPublishedStateHub(state);
+  const citySlug=hasHub&&['city','provider'].includes(data.routeType)?createCitySlug(data.cityName):'';
+  const groups=directoryGroups(directories[state]||[],citySlug);
+  if(!groups.length)return '';
+  const summary=citySlug?`Browse published ZIP guides for ${data.cityName}`:`Browse published city and ZIP guides for ${data.stateName||state.toUpperCase()}`;
+  return `<details class="mt-4"><summary class="cursor-pointer py-3 font-semibold">${escape(summary)}</summary>${groups.map(group=>`<div class="mt-4">${!citySlug?`<h3 class="font-semibold">${escape(group.label)}</h3>`:''}${group.cities.map(city=>`<div class="mt-3">${city.path?`<a href="${escape(city.path)}">${escape(city.label)} city guide</a>`:`<strong>${escape(city.label)}</strong>`}<div class="flex flex-wrap gap-3 mt-2">${city.zips.map(zip=>`<a href="${escape(zip.path)}">${escape(city.label)} ZIP ${zip.label}</a>`).join('')}</div></div>`).join('')}</div>`).join('')}</details>`;
 }
 
 
@@ -35,6 +53,7 @@ function render(data) {
   const comparison = getComparisonGuide(data);
   const profile = comparison || getLocalGuide(data?.cityName, data?.state);
   const cities = CURATED_CITIES.filter(c => c.state === data?.state).slice(0, 12);
+  const providerGuides=POPULAR_CARRIER_HUBS.filter(c=>c.state===data?.state&&c.city.toLowerCase()===data?.cityName?.toLowerCase());
   return `<header style="padding:24px"><a href="/"><img src="/hometechdealer-logo.png" alt="HomeTechDealer" width="205" height="54"></a></header>
   <main style="max-width:1100px;margin:auto;padding:24px;font-family:Arial,sans-serif">
   <h1>Your Home. Your Budget. Your Internet.</h1>
@@ -47,9 +66,8 @@ function render(data) {
   ${comparison ? `<ul>${comparison.sources.map(source => `<li><a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.label)}</a></li>`).join('')}</ul>` : ''}
   <h2>Research coverage and plan terms</h2><p>Provider availability, pricing and installation vary by address. Confirm order eligibility with the selected carrier.</p>
   <p><a href="https://broadbandmap.fcc.gov/">FCC National Broadband Map</a> · <a href="https://www.fcc.gov/broadbandlabels">FCC Broadband Consumer Labels</a></p>
-  ${cities.length ? `<nav aria-label="City guides"><h2>Explore ${escape(data.stateName || data.state)} cities</h2>${cities.map(c => `<p><a href="/internet/${c.state.toLowerCase()}/${createCitySlug(c.city)}">${escape(c.city)}, ${c.state}</a></p>`).join('')}</nav>` : ''}
-  ${!data ? `<nav aria-label="State guides">${US_STATES.map(s => `<a href="/internet/${s.code.toLowerCase()}">${escape(s.name)}</a> `).join('')}</nav>` : ''}
-  </main><footer style="padding:24px"><a href="/terms">Terms of Service</a> · <a href="/privacy">Privacy Policy</a> · <a href="/disclaimers">Disclaimers</a></footer>`;
+  ${cities.length || (data?.state && data.state!=='USA') ? `<nav aria-label="City guides"><h2>Explore ${escape(data.stateName || data.state)} cities</h2>${cities.map(c => `<p><a href="/internet/${c.state.toLowerCase()}/${createCitySlug(c.city)}">${escape(c.city)}, ${c.state}</a></p>`).join('')}${providerGuides.map(c=>`<p><a href="/providers/${c.carrierId}/${createCitySlug(c.city,c.state)}">${escape(c.name)} buying guide for ${escape(c.city)}</a></p>`).join('')}${renderPublishedLinks(data)}</nav>` : ''}
+  </main><footer style="padding:24px"><nav id="state-directory" aria-label="State guides">${US_STATES.map(s => `<a href="/internet/${s.code.toLowerCase()}">${escape(s.name)}</a> `).join('')}${territoryLinks.map(link=>`<a href="${escape(link.path)}">${escape(link.label)}</a> `).join('')}</nav><nav aria-label="Provider comparisons">${POPULAR_COMPARISONS.map(c=>`<a href="/compare/${c.id}">${escape(c.nameA)} vs ${escape(c.nameB)}</a> `).join('')}</nav><a href="/terms">Terms of Service</a> · <a href="/privacy">Privacy Policy</a> · <a href="/disclaimers">Disclaimers</a></footer>`;
 }
 
 async function renderPath(path) {

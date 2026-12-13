@@ -1,3 +1,5 @@
+import { normalizeStateCode } from './geoLocation.js';
+
 export const SITE_ORIGIN = 'https://www.hometechdealer.com';
 export const HOME_METADATA = {
   title: 'HomeTechDealer | Internet Providers, Promotions & Installation Options',
@@ -31,7 +33,7 @@ export function getPageMetadata(data, phone = '1(855)215-8469') {
 export function getPageSchema(data, phone) {
   const meta = getPageMetadata(data, phone);
   const crumbs = [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` }];
-  if (data?.state && data.state !== 'USA') crumbs.push({ '@type': 'ListItem', position: 2, name: data.stateName || data.state, item: `${SITE_ORIGIN}/internet/${data.state.toLowerCase()}` });
+  if (data?.state && data.state !== 'USA') crumbs.push({ '@type': 'ListItem', position: 2, name: data.stateName || data.state, item: normalizeStateCode(data.state) ? `${SITE_ORIGIN}/internet/${data.state.toLowerCase()}` : `${SITE_ORIGIN}/#state-directory` });
   if (data && meta.canonical !== crumbs.at(-1).item) crumbs.push({ '@type': 'ListItem', position: crumbs.length + 1, name: data.routeType === 'state' ? data.stateName : meta.title.split(' | ')[0], item: meta.canonical });
   return { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Organization', '@id': `${SITE_ORIGIN}/#organization`, name: 'Home Tech Dealer Inc.', url: SITE_ORIGIN, logo: `${SITE_ORIGIN}/hometechdealer-logo.png` },

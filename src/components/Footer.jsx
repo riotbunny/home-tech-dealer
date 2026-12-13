@@ -2,6 +2,7 @@ import React from 'react';
 import { BrandLogo } from './BrandLogo';
 import { Wifi, ShieldCheck, PhoneCall, CheckCircle2, Lock, MapPin, Compass } from 'lucide-react';
 import { DEFAULT_PHONE_NUMBER } from '../services/catalogService';
+import territoryLinks from '../../seo/territoryLinks.json';
 
 export function Footer({ 
   widgetMode = false,
@@ -76,7 +77,7 @@ export function Footer({
         </div>
 
         {/* Crawlable Nationwide pSEO Directory Links for Googlebot & Users */}
-        <div className="mt-8 pt-6 border-b border-slate-800 pb-8 space-y-6">
+        <div id="state-directory" className="mt-8 pt-6 border-b border-slate-800 pb-8 space-y-6">
           {/* Section A: 50 State Hubs Backbone */}
           <div>
             <div className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5 mb-2.5">
@@ -179,7 +180,8 @@ export function Footer({
                 { name: 'Philadelphia, PA 19107', path: '/internet/pa/philadelphia/19107' },
                 { name: 'Boston, MA 02201', path: '/internet/ma/boston/02201' },
                 { name: 'Nashville, TN 37201', path: '/internet/tn/nashville/37201' },
-                { name: 'Salt Lake City, UT 84111', path: '/internet/ut/salt-lake-city/84111' }
+                { name: 'Salt Lake City, UT 84111', path: '/internet/ut/salt-lake-city/84111' },
+                ...territoryLinks.map(link => ({name:link.label,path:link.path}))
               ].map(city => (
                 <a
                   key={city.path}

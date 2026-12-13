@@ -4,6 +4,7 @@ import { BrandLogo } from './BrandLogo';
 import { BreadcrumbNav } from './BreadcrumbNav';
 import { Footer } from './Footer';
 import { CarrierLookupWidget } from './CarrierLookupWidget';
+import { PublishedMarketLinks } from './PublishedMarketLinks';
 import { CURATED_CITIES, createCitySlug, resolveLocationRoute } from '../data/usCitiesData';
 import './widgetExperience.css';
 
@@ -55,7 +56,7 @@ export function WidgetExperience({ routeData, isPaidLocal, cityName, state, zip,
         <section className="widget-shell widget-guide" id="moving-guide" tabIndex={-1}>
           <div><h2>Moving to a new address?</h2><p>Check your new home before cancelling your current service. Include your unit number and ask your selected provider about self-installation, equipment delivery and available installation dates.</p><a href="#internet-plans">Check plans for your new home</a></div>
         </section>
-        {cities.length > 0 && <nav className="widget-shell widget-cities" aria-label="City guides"><h2>Explore {routeData?.stateName || state} cities</h2><div>{cities.map(item => <a key={item.city} href={`/internet/${item.state.toLowerCase()}/${createCitySlug(item.city)}`}>{item.city}, {item.state}</a>)}</div></nav>}
+        {(cities.length > 0 || (state && state !== 'USA')) && <nav className="widget-shell widget-cities" aria-label="City guides"><h2>Explore {routeData?.stateName || state} cities</h2><div>{cities.map(item => <a key={item.city} href={`/internet/${item.state.toLowerCase()}/${createCitySlug(item.city)}`}>{item.city}, {item.state}</a>)}</div><PublishedMarketLinks routeData={routeData} /></nav>}
       </main>
       <Footer widgetMode onNavigate={navigateSection} onOpenCityDirectory={onOpenCityDirectory} onSelectCity={onNavigateCity} />
     </div>
