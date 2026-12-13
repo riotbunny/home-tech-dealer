@@ -1,20 +1,19 @@
-// Content-only overrides for 100 existing Search Console markets.
-// Top 25: source-linked local guidance. Remaining 75: concise shopping advice.
-// Selection and source notes: seo/priorityMarkets.json.
+// Content-only guides for 100 existing Search Console markets.
+// Verified source notes and per-market review dates: seo/priorityMarkets.json.
 // Keep separate from LOCAL_GUIDES: this lookup must not expand route inventory.
 export const PRIORITY_MARKET_GUIDES = {
   "tx/houston": {
     "city": "Houston",
     "state": "TX",
-    "focus": "Check local affordability help alongside Houston plans",
-    "advice": "For a Houston home in Harris County, the county's Digital Navigators can help you find low-cost internet and devices and get enrollment support. Its directory lists help at branches including Aldine, Clear Lake Freeman and Spring Branch Memorial; check the current location and schedule before visiting. This is assistance with finding access, not a county-supplied home connection or proof that an offer serves your address. Compare any eligible option with the tool's plans using your full street and unit, required equipment and ongoing price.",
+    "focus": "Compare the home connection and affordability help separately",
+    "advice": "For a Houston home in Harris County, Digital Navigators offer help finding free or low-cost internet and devices. Use the county's current schedule to arrange assistance; a library support appointment is not an installation appointment or proof that a carrier serves your home. When checking plans here, enter the residence's street and unit, rather than a work address or mailing address. Compare the full ongoing bill, equipment and any eligibility requirements before ordering. If you are moving, confirm activation at the new home before cancelling the old connection; keeping the same Houston ZIP does not establish that a plan transfers.",
     "questions": [
-      "Can a Harris County Digital Navigator help me find an eligible home-internet option?",
-      "Does the carrier accept my actual Houston street and unit?",
-      "How does the ongoing bill compare once equipment and introductory discounts are included?"
+      "Can Harris County's Digital Navigators help me check eligibility for a lower-cost option?",
+      "Is this plan orderable at my residential street and unit, not just elsewhere in the ZIP?",
+      "What are the total recurring charges and confirmed activation date at my new home?"
     ],
     "resource": {
-      "label": "Harris County Digital Access",
+      "label": "Harris County Digital Navigators and current support schedule",
       "url": "https://broadband.harriscountytx.gov/Digital-Access"
     }
   },
@@ -36,16 +35,16 @@ export const PRIORITY_MARKET_GUIDES = {
   "ny/new-york": {
     "city": "New York",
     "state": "NY",
-    "focus": "Check whether your building already supplies broadband",
-    "advice": "NYC HPD requires broadband at no additional tenant cost in specified HPD-assisted housing developments; its guidance also lists projects that are outside those requirements. This does not apply to every New York apartment. Before buying a separate plan, ask management whether your building participates and what connection is included. If ordering independently, use your apartment number, confirm access to shared wiring and compare equipment charges with the ongoing price so you do not pay twice for service already supplied through the property.",
+    "focus": "Check building-included internet before buying a separate plan",
+    "advice": "In New York, first ask whether your apartment already has an included connection. Big Apple Connect serves eligible NYCHA developments; use the city's development lookup rather than assuming a nearby building or the same ZIP qualifies. Its included package and optional paid upgrades are different, so check which charges would remain. Separately, specified HPD-assisted housing projects have broadband requirements; these do not cover every private rental or condo. If you need an independent plan, enter your apartment number in the comparison tool and confirm carrier serviceability, wiring-room access and installation arrangements with management. A city or ZIP result alone does not establish availability inside your unit.",
     "questions": [
-      "Does my building fall under an HPD broadband arrangement, and what is included?",
-      "Can the chosen carrier serve my specific apartment independently?",
-      "Who must arrange wiring-room access before an installation appointment?"
+      "Is my NYCHA development eligible for Big Apple Connect, or does management provide another included connection?",
+      "Does the quoted bill cover only the included service or optional paid upgrades too?",
+      "Can this carrier serve my unit, and who will arrange access to the building's wiring?"
     ],
     "resource": {
-      "label": "NYC HPD broadband requirements",
-      "url": "https://home4.nyc.gov/site/hpd/services-and-information/broadband-development-projects.page"
+      "label": "NYC Big Apple Connect eligibility lookup and package details",
+      "url": "https://www.nyc.gov/assets/bigappleconnect/"
     }
   },
   "ky/louisville": {
@@ -634,13 +633,17 @@ export const PRIORITY_MARKET_GUIDES = {
   "tx/austin": {
     "city": "Austin",
     "state": "TX",
-    "focus": "Separate affordability assistance from advertised promotions",
-    "advice": "Travis County's digital-needs resources include information about internet access and related support. If affordability is the deciding factor for your Austin household, review relevant eligibility-based options alongside standard offers.",
+    "focus": "Check apartment service and the full cost of an Austin plan",
+    "advice": "The 2023 Austin and Travis County digital-equity assessment identified affordability barriers and concerns about internet choices in multi-tenant buildings. It is background research, not a current provider coverage list or enrollment program. For an Austin apartment, ask management whether internet is included in rent, whether separate charges apply and what access a new installer needs. Then check your street and unit in the comparison tool; another unit's connection does not confirm your eligibility. Compare the ongoing price after discounts, router charges and any required mobile bundle. For work or study, check upload speed as well as download speed before choosing a faster tier.",
     "questions": [
-      "Could a Travis County digital resource help my Austin household?",
-      "Is the quoted plan a standard promotion or an eligibility-based offer?",
-      "What is the ongoing cost with the equipment my home needs?"
-    ]
+      "Is internet already included in my Austin lease, and what separate fees apply?",
+      "Can the selected carrier activate my exact unit, and does management need to arrange access?",
+      "What will I pay after discounts, including equipment and any required bundled service?"
+    ],
+    "resource": {
+      "label": "Austin and Travis County 2023 digital-equity findings",
+      "url": "https://www.traviscountytx.gov/digital-equity"
+    }
   },
   "mn/saint-michael": {
     "city": "Saint Michael",

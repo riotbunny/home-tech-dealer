@@ -41,7 +41,8 @@
         "/internet/tx/houston/77217",
         "/internet/tx/houston/77268"
       ],
-      "contentTier": "verified-local"
+      "contentTier": "verified-local",
+      "contentReviewedAt": "2026-12-12"
     },
     {
       "rank": 2,
@@ -74,7 +75,8 @@
         "/internet/ny/new-york/10258",
         "/internet/ny/new-york/10273"
       ],
-      "contentTier": "verified-local"
+      "contentTier": "verified-local",
+      "contentReviewedAt": "2026-12-12"
     },
     {
       "rank": 4,
@@ -858,7 +860,8 @@
         "/internet/tx/austin/78767",
         "/internet/tx/austin/78773"
       ],
-      "contentTier": "concise"
+      "contentTier": "verified-local",
+      "contentReviewedAt": "2026-12-12"
     },
     {
       "rank": 50,
@@ -1957,6 +1960,38 @@
       "url": "https://www.pittsburghpa.gov/Business-Development/Digital-Equity-In-Pittsburgh",
       "checkedAt": "2026-12-06",
       "supports": "City digital-equity resource describes local connectivity, device and training support."
+    },
+    {
+      "markets": [
+        "tx/houston"
+      ],
+      "url": "https://broadband.harriscountytx.gov/Digital-Access",
+      "checkedAt": "2026-12-12",
+      "supports": "County navigators help households find internet and device options; published support schedule is not carrier serviceability."
+    },
+    {
+      "markets": [
+        "ny/new-york"
+      ],
+      "url": "https://www.nyc.gov/assets/bigappleconnect/",
+      "checkedAt": "2026-12-12",
+      "supports": "Eligible NYCHA developments, development lookup, included service and separately paid upgrades. Not universal city or ZIP eligibility."
+    },
+    {
+      "markets": [
+        "tx/austin"
+      ],
+      "url": "https://www.traviscountytx.gov/digital-equity",
+      "checkedAt": "2026-12-12",
+      "supports": "Historical 2023 findings about affordability and multi-tenant consumer concerns, not live availability or an enrollment program."
+    },
+    {
+      "markets": [
+        "ny/new-york"
+      ],
+      "url": "https://home4.nyc.gov/site/hpd/services-and-information/broadband-development-projects.page",
+      "checkedAt": "2026-12-12",
+      "supports": "Specified HPD-assisted projects have broadband requirements; exceptions apply, not every NYC rental."
     }
   ],
   "generalSources": [
@@ -1969,5 +2004,5 @@
       "supports": "Consumer-label fields help compare pricing, introductory terms, speeds and data policies."
     }
   ],
-  "editorialNote": "Top 25 markets have source-linked local content, checked December 6, 2026. Remaining 75 retain short individually written advice, not implied local infrastructure or demographic research. First-party resource links are informational, not endorsement, partnership, universal eligibility or live availability claims. Current 2026–27 CPS enrollment restrictions are explicit; no expired ACP benefit or historical device-loan promise is advertised."
+  "editorialNote": "Top 25 markets have source-linked local content, checked December 6, 2026. Remaining 75 retain short individually written advice, not implied local infrastructure or demographic research. First-party resource links are informational, not endorsement, partnership, universal eligibility or live availability claims. Current 2026–27 CPS enrollment restrictions are explicit; no expired ACP benefit or historical device-loan promise is advertised. December 12: refreshed Houston and New York; upgraded Austin with verified local context. 26 source-linked markets and 74 concise guides. Original market selection and route inventory unchanged."
 }

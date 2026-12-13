@@ -1,0 +1,49 @@
+{
+  "reviewedAt": "2026-12-12",
+  "period": [
+    "2026-09-12",
+    "2026-12-11"
+  ],
+  "scope": "Existing city-level advice shared by existing city and ZIP routes; no ZIP-specific coverage claim.",
+  "selection": [
+    {
+      "key": "tx/houston",
+      "path": "/internet/tx/houston/77002",
+      "impressions": 4528,
+      "clicks": 0,
+      "position": 40.45,
+      "inspection": "Crawled - currently not indexed",
+      "inspectionDate": "2026-12-12"
+    },
+    {
+      "key": "ny/new-york",
+      "path": "/internet/ny/new-york/10001",
+      "impressions": 763,
+      "clicks": 0,
+      "position": 36.81,
+      "inspection": "Crawled - currently not indexed",
+      "inspectionDate": "2026-12-12"
+    },
+    {
+      "key": "tx/austin",
+      "path": "/internet/tx/austin/78741",
+      "impressions": 61,
+      "clicks": 0,
+      "position": 10.16,
+      "inspection": "Crawled - currently not indexed",
+      "inspectionDate": "2026-12-12"
+    }
+  ],
+  "excludedFromBatch": [
+    {
+      "path": "/internet/il/peoria/61606",
+      "reason": "URL Inspection says Page is indexed; exclusion export is stale."
+    }
+  ],
+  "limitations": [
+    "Page export is limited to 1000 rows; queries are not joined to URLs.",
+    "Search impressions are historical, not proof of current indexing or conversions.",
+    "Content changes do not guarantee indexing.",
+    "Historical local studies are identified as historical; shopping questions are editorial advice, not local coverage claims."
+  ]
+}

@@ -40,16 +40,16 @@ test('city/state isolation and neutral fallbacks do not leak priority-city copy'
   assert.equal(getLocalGuide('San Juan', 'PR')?.state, 'PR');
 });
 
-test('the top 25 have attributable local resources and the remaining 75 stay concise', () => {
+test('verified markets have attributable resources and other markets stay concise', () => {
   let sourced = 0;
   for (const market of selection.markets) {
     const guide = PRIORITY_MARKET_GUIDES[market.key];
-    if (market.rank <= 25) {
+    if (market.contentTier === 'verified-local') {
       assert.equal(market.contentTier, 'verified-local');
       assert(guide.resource?.label, market.key);
       assert.equal(new URL(guide.resource.url).protocol, 'https:', market.key);
       assert(selection.localSources.some(source => source.markets.includes(market.key)
-        && source.url === guide.resource.url && source.checkedAt === selection.reviewedAt), market.key);
+        && source.url === guide.resource.url && source.checkedAt === (market.contentReviewedAt || selection.reviewedAt)), market.key);
       sourced++;
     } else {
       assert.equal(market.contentTier, 'concise');
@@ -57,7 +57,17 @@ test('the top 25 have attributable local resources and the remaining 75 stay con
       assert(guide.advice.split(/\s+/).length <= 55, `Advice too long: ${market.key}`);
     }
   }
-  assert.equal(sourced, 25);
+  assert.equal(sourced, 26);
+  assert(selection.markets.filter(m => m.rank <= 25).every(m => m.contentTier === 'verified-local'));
+  const review = JSON.parse(readFileSync('seo/crawledMarketReview.json', 'utf8'));
+  assert.equal(review.selection.reduce((sum, m) => sum + m.impressions, 0), 5352);
+  for (const market of review.selection) {
+    assert(published.has(market.path), market.path);
+    assert.equal(market.path.split('/').slice(2, 4).join('/'), market.key);
+    assert.equal(selection.markets.find(m => m.key === market.key)?.contentReviewedAt, review.reviewedAt);
+  }
+  assert(PRIORITY_MARKET_GUIDES['ny/new-york'].advice.includes('eligible NYCHA developments'));
+  assert(PRIORITY_MARKET_GUIDES['tx/austin'].advice.includes('not a current provider coverage list or enrollment program'));
   // Prevent a retired benefit or a closed-enrollment program from becoming a signup promise.
   assert(PRIORITY_MARKET_GUIDES['il/chicago'].advice.includes('not accepting new families'));
   assert(PRIORITY_MARKET_GUIDES['oh/columbus'].advice.includes('Affordable Connectivity Program has ended'));
