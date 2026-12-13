@@ -51,8 +51,20 @@ export const COMPARISON_GUIDES = {
   }
 };
 
+// Editorial cross-references, not evidence of address-level carrier availability.
+// Keep these inside the existing buying-guide paragraph in both rendering paths.
+export const COMPARISON_CONTEXT_LINKS = {
+  'att-vs-comcast': [' If your address results also include Spectrum, read ', { href: '/compare/spectrum-vs-att', label: 'Spectrum vs AT&T' }, ' for another connection comparison. For billing and support questions involving EarthLink, see ', { href: '/compare/earthlink-vs-att', label: 'EarthLink vs AT&T' }, '.'],
+  'spectrum-vs-att': [' If Xfinity or Frontier appears in your address results, continue with ', { href: '/compare/att-vs-comcast', label: 'AT&T vs Xfinity (Comcast)' }, ' or ', { href: '/compare/frontier-vs-spectrum', label: 'Frontier vs Spectrum' }, ' to compare those alternatives.'],
+  'cox-vs-att': [' If Xfinity is another address-qualified option, use ', { href: '/compare/att-vs-comcast', label: 'AT&T vs Xfinity (Comcast)' }, ' to compare that choice with the AT&T product offered to you.'],
+  'frontier-vs-spectrum': [' If AT&T also appears in your address results, read ', { href: '/compare/spectrum-vs-att', label: 'Spectrum vs AT&T' }, ' before choosing between the available products.'],
+  'earthlink-vs-att': [' If Xfinity or Cox is also on your shortlist after an address check, see ', { href: '/compare/att-vs-comcast', label: 'AT&T vs Xfinity (Comcast)' }, ' or ', { href: '/compare/cox-vs-att', label: 'Cox vs AT&T' }, ' for upload-speed and full-bill questions.'],
+  'verizon-vs-tmobile': [' If your address check also returns Optimum, read ', { href: '/compare/optimum-vs-verizon', label: 'Optimum vs Verizon' }, ' to compare the quoted connection, equipment and ongoing bill.'],
+  'optimum-vs-verizon': [' If T-Mobile also appears in your address results, see ', { href: '/compare/verizon-vs-tmobile', label: 'Verizon vs T-Mobile home internet' }, ' for the differences between fiber and wireless products.']
+};
+
 export function getComparisonGuide(route) {
   if (route?.routeType !== 'compare') return null;
   const guide = COMPARISON_GUIDES[`${route.carrierA}-vs-${route.carrierB}`];
-  return guide ? {...guide, title: `${route.compData.nameA} vs ${route.compData.nameB}: internet buying guide`, note: 'The comparison tool may show other providers and may not include both at every address. Recommendations in the tool are not our head-to-head ranking. Confirm availability and final terms before ordering.'} : null;
+  return guide ? {...guide, contextualLinks: COMPARISON_CONTEXT_LINKS[`${route.carrierA}-vs-${route.carrierB}`] || [], title: `${route.compData.nameA} vs ${route.compData.nameB}: internet buying guide`, note: 'The comparison tool may show other providers and may not include both at every address. Recommendations in the tool are not our head-to-head ranking. Confirm availability and final terms before ordering.'} : null;
 }
