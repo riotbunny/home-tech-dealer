@@ -1,4 +1,5 @@
 import { PRIORITY_MARKET_GUIDES } from './priorityMarketGuides.js';
+import { ADDITIONAL_MARKET_GUIDES } from './additionalMarketGuides.js';
 
 // Keep the original enumeration stable: prerender and sitemap tooling use its keys.
 export const LOCAL_GUIDES = {
@@ -17,5 +18,5 @@ export const LOCAL_GUIDES = {
 export function getLocalGuide(city, state) {
   const slug = String(city || '').toLowerCase().replace(/[.'’]/g, '').replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
   const key = `${String(state).toLowerCase()}/${slug}`;
-  return PRIORITY_MARKET_GUIDES[key] || LOCAL_GUIDES[key] || null;
+  return PRIORITY_MARKET_GUIDES[key] || ADDITIONAL_MARKET_GUIDES[key] || LOCAL_GUIDES[key] || null;
 }

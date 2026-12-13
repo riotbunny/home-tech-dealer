@@ -356,7 +356,8 @@
         "/internet/fl/tampa/33634",
         "/internet/fl/tampa/33677"
       ],
-      "contentTier": "verified-local"
+      "contentTier": "verified-local",
+      "contentReviewedAt": "2026-12-12"
     },
     {
       "rank": 20,
@@ -1992,6 +1993,14 @@
       "url": "https://home4.nyc.gov/site/hpd/services-and-information/broadband-development-projects.page",
       "checkedAt": "2026-12-12",
       "supports": "Specified HPD-assisted projects have broadband requirements; exceptions apply, not every NYC rental."
+    },
+    {
+      "markets": [
+        "fl/tampa"
+      ],
+      "url": "https://digital.hcplc.org/books/hotspots",
+      "checkedAt": "2026-12-12",
+      "supports": "Age 17+, adult resident card, 14-day hotspot checkout, automatic renewal only without holds. Residential address advice is editorial, not a claim of local carrier coverage."
     }
   ],
   "generalSources": [

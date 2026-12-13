@@ -275,15 +275,15 @@ export const PRIORITY_MARKET_GUIDES = {
   "fl/tampa": {
     "city": "Tampa",
     "state": "FL",
-    "focus": "Check the local hotspot loan as a temporary option",
-    "advice": "Hillsborough County Public Library Cooperative lists Wi-Fi hotspots that can be borrowed, including devices housed at North Tampa, Seminole Heights and West Tampa branches. Its rules specify an adult resident library card, age requirements and a limited loan period; check current stock and holds before relying on one. A borrowed hotspot is temporary access, not an installed home plan. For your Tampa residence, separately compare standalone internet with bundles and confirm the recurring price, required equipment and address eligibility.",
+    "focus": "Use the residential address and plan for any activation gap",
+    "advice": "For a Tampa home, use the physical street address and its ZIP when comparing plans. If you receive mail at a PO Box, that mailing location is not the place where home internet must be installed. Include the apartment or unit and confirm any building-access requirements before accepting an appointment. For temporary access while service is being arranged, HCPLC lists hotspot loans for adult resident cardholders age 17 or older, with a 14-day checkout and automatic renewal only when there are no holds. Check current eligibility and stock before relying on a device. Compare the home's ongoing plan price and equipment costs separately; the library loan is not a permanent home connection.",
     "questions": [
-      "Am I eligible to borrow an HCPLC hotspot, and is one available?",
-      "What return date or hold policy applies while my home service is pending?",
-      "What is the standalone home-internet price at my Tampa address without unwanted bundle extras?"
+      "Does the availability result use my actual Tampa residence and unit rather than a PO Box mailing address?",
+      "Can service activate before a borrowed HCPLC hotspot is due back, if renewal is unavailable?",
+      "What ongoing price, equipment costs and building-access arrangements apply to my home order?"
     ],
     "resource": {
-      "label": "HCPLC hotspot locations and checkout rules",
+      "label": "HCPLC hotspot eligibility, checkout period and renewal conditions",
       "url": "https://digital.hcplc.org/books/hotspots"
     }
   },
