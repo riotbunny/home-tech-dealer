@@ -13,6 +13,9 @@ await writeFile('dist/app.html', base);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const extraZipPages = ['/internet/tx/houston/77031', '/internet/tx/houston/77268', '/internet/ky/louisville/40214', '/internet/tx/houston/77033', '/internet/oh/columbus/43216', '/internet/tn/lafayette/37083', '/internet/va/iron-gate/24448'];
 const paths = new Set(['/', ...US_STATES.map(s => `/internet/${s.code.toLowerCase()}`), ...CURATED_CITIES.map(c => `/internet/${c.state.toLowerCase()}/${createCitySlug(c.city)}`), ...Object.keys(LOCAL_GUIDES).map(key => `/internet/${key}`), ...extraZipPages]);
+// Existing city URL seen in Search Console: serve its own HTML instead of the SPA fallback.
+// The city hub must not inherit the historical placeholder ZIP or replace the real ZIP page.
+paths.add('/internet/nc/bethel');
 // These national provider URLs already resolve and appear in Search Console.
 // Give them their own initial canonical instead of the generic SPA fallback.
 for (const provider of POPULAR_CARRIER_HUBS) paths.add(`/providers/${provider.carrierId}`);
