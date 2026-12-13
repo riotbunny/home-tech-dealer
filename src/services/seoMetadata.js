@@ -1,6 +1,11 @@
 import { normalizeStateCode } from './geoLocation.js';
 
 export const SITE_ORIGIN = 'https://www.hometechdealer.com';
+const PAGE_TITLE_OVERRIDES = {
+  '/compare/att-vs-comcast': 'AT&T vs Xfinity (Comcast) Internet | HomeTechDealer',
+  '/internet/va/iron-gate/24448': 'Iron Gate, VA Internet | Check Fiber & Other Plans',
+  '/internet/ar/clarkedale/72325': 'Clarkedale, AR Internet | Check Fiber Availability'
+};
 export const HOME_METADATA = {
   title: 'HomeTechDealer | Internet Providers, Promotions & Installation Options',
   description: 'Compare local internet providers, prices and speeds with our carrier comparison tool. Availability and plan terms vary by address.',
@@ -27,7 +32,7 @@ export function getPageMetadata(data, phone = '1(855)215-8469') {
     title = `Internet Providers in ${place} | Promotions & Setup | HomeTechDealer`;
     description = `Looking for internet in ${place}? Compare providers, prices and speeds with the carrier comparison tool. Check your address for relevant offers and installation options.`;
   }
-  return { title, description, canonical: `${SITE_ORIGIN}${data.canonicalPath}` };
+  return { title: PAGE_TITLE_OVERRIDES[data.canonicalPath] || title, description, canonical: `${SITE_ORIGIN}${data.canonicalPath}` };
 }
 
 export function getPageSchema(data, phone) {

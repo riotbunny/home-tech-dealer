@@ -36,7 +36,7 @@ test('comparison intent and canonical survive initial HTML and client resolution
     const guide=getComparisonGuide(route);
     assert.equal(route.canonicalPath,path);
     assert(guide && guide.questions.length===4,path);
-    assert(guide.sources.length===2 && guide.sources.every(s=>s.url.startsWith('https://')));
+    assert(guide.sources.length>=2 && guide.sources.every(s=>s.url.startsWith('https://')));
     const html=readFileSync(`dist${path}/index.html`,'utf8');
     assert(html.includes(escape(guide.title)),path);
     assert(html.includes(escape(guide.advice)),path);

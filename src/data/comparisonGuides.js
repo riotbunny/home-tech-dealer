@@ -1,11 +1,11 @@
-// Editorial guidance, not live offers. Sources checked December 12, 2026.
+// Editorial guidance, not live offers. Original sources checked December 12, 2026; T-Mobile Fiber and Xfinity label guidance rechecked December 13, 2026.
 // Never infer that both providers are offered at the visitor's address.
 export const COMPARISON_GUIDES = {
   'verizon-vs-tmobile': {
     focus: 'Verizon vs T-Mobile: check the connection before the speed',
-    advice: 'Verizon offers Fios fiber and fixed-wireless home internet; T-Mobile offers 5G home internet. Check which product is actually offered at your address before comparing them. For wireless plans, gateway placement and local network conditions matter alongside the advertised download range. For a Fios offer, compare the upload speed and any installation requirements with the wireless option.',
-    questions: ['Is the Verizon offer Fios fiber, 5G Home or another home-internet product?', 'What download and upload ranges apply to each address-qualified plan?', 'Where can I place the gateway, and what happens if indoor reception is weak?', 'Does the quoted bill require a separate mobile plan or payment discount?'],
-    sources: [{label:'Verizon home internet availability',url:'https://www.verizon.com/home/internet/fios-fastest-internet/availability/'},{label:'T-Mobile home internet eligibility',url:'https://www.t-mobile.com/home-internet/eligibility.html'}]
+    advice: 'Verizon offers Fios fiber and fixed-wireless home internet; T-Mobile offers 5G home internet and a separate Fiber service in selected markets. Check which product is actually offered at your address before comparing them. For wireless plans, gateway placement and local network conditions matter alongside the advertised download range. For a fiber offer from either provider, compare the upload speed and installation requirements with the wireless option; do not assume either fiber product is offered locally.',
+    questions: ['Is each offer fiber to the home, 5G Home or another home-internet product?', 'What download and upload ranges apply to each address-qualified plan?', 'Where can I place the gateway, and what happens if indoor reception is weak?', 'Does the quoted bill require a separate mobile plan or payment discount?'],
+    sources: [{label:'Verizon home internet availability',url:'https://www.verizon.com/home/internet/fios-fastest-internet/availability/'},{label:'T-Mobile home internet eligibility',url:'https://www.t-mobile.com/home-internet/eligibility.html'},{label:'T-Mobile Fiber availability',url:'https://www.t-mobile.com/home-internet/fiber/availability'}]
   },
   'cox-vs-att': {
     focus: 'Cox vs AT&T: compare the service delivered to the home',
@@ -26,10 +26,10 @@ export const COMPARISON_GUIDES = {
     sources: [{label:'Spectrum internet information',url:'https://www.spectrum.com/internet'},{label:'AT&T internet availability',url:'https://www.att.com/internet/availability/'}]
   },
   'att-vs-comcast': {
-    focus: 'AT&T vs Xfinity: compare the full bill and upload requirements',
-    advice: 'Start with an address check for each provider. Confirm which AT&T product and Xfinity connection are offered, then compare upload speed alongside the advertised download tier. If you upload work files or use several video calls at once, that distinction can matter more than choosing the largest download number. Review introductory and ongoing charges, equipment, discount requirements and installation before switching.',
+    focus: 'AT&T vs Xfinity (Comcast): compare the full bill and upload requirements',
+    advice: 'Start with an address check for each provider. Confirm which AT&T product and Xfinity connection are offered, then compare upload speed alongside the advertised download tier. If you upload work files or use several video calls at once, that distinction can matter more than choosing the largest download number. Use each quoted plan’s Broadband Facts label to compare typical download and upload speeds, latency, included data, monthly charges and one-time fees. Review introductory and ongoing charges, equipment, discount requirements and installation before switching.',
     questions: ['Which AT&T product and Xfinity plan can I order at this address?', 'What upload speed applies to each qualified tier?', 'What is the bill with equipment and after the promotional period?', 'When will the new connection activate, and how do I return old equipment?'],
-    sources: [{label:'AT&T internet availability',url:'https://www.att.com/internet/availability/'},{label:'Xfinity internet information',url:'https://www.xfinity.com/learn/internet-service'}]
+    sources: [{label:'AT&T internet availability',url:'https://www.att.com/internet/availability/'},{label:'Xfinity internet information',url:'https://www.xfinity.com/learn/internet-service'},{label:'Xfinity Broadband Facts labels',url:'https://www.xfinity.com/support/articles/broadband-mobile-facts-labels'}]
   },
   'starlink-vs-viasat': {
     focus: 'Starlink vs Viasat: compare installation, latency and data policies',
