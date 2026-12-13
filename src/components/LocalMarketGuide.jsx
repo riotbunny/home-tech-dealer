@@ -3,21 +3,24 @@ import { PhoneCall } from 'lucide-react';
 import { CURATED_CITIES, createCitySlug } from '../data/usCitiesData';
 import { getLocalGuide } from '../data/localGuides';
 import { DEFAULT_PHONE_NUMBER } from '../services/catalogService';
+import { getComparisonGuide } from '../data/comparisonGuides';
 
-export function LocalMarketGuide({ widgetMode = false, cityName = '', state = '', zip = '', phoneNumber = DEFAULT_PHONE_NUMBER }) {
+export function LocalMarketGuide({ widgetMode = false, routeData, cityName = '', state = '', zip = '', phoneNumber = DEFAULT_PHONE_NUMBER }) {
   const area = cityName && cityName !== 'Your Area' ? `${cityName}${state ? `, ${state}` : ''}` : 'Your Area';
-  const profile = getLocalGuide(cityName, state);
+  const comparison = getComparisonGuide(routeData);
+  const profile = comparison || getLocalGuide(cityName, state);
   const nearby = CURATED_CITIES.filter(c => c.state === state && c.city.toLowerCase() !== cityName.toLowerCase()).slice(0, 6);
   const questions = profile?.questions || ['Which carriers can take an order at my exact address?', 'What are the monthly price, equipment fees and contract terms?', 'Is self-installation possible, or is a technician appointment needed?'];
   return <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 border-t border-slate-200">
-    <h2 className="text-2xl font-bold text-slate-900">Internet ordering guide for {area}{zip ? ` ${zip}` : ''}</h2>
-    <p className="mt-3 text-slate-600 leading-relaxed">Provider logos and advertised plans are a starting point. They do not confirm that a carrier can serve every home in {area}. Availability, equipment and installation depend on the complete service address.</p>
+    <h2 className="text-2xl font-bold text-slate-900">{comparison ? comparison.title : <>Internet ordering guide for {area}{zip ? ` ${zip}` : ''}</>}</h2>
+    <p className="mt-3 text-slate-600 leading-relaxed">{comparison ? comparison.note : <>Provider logos and advertised plans are a starting point. They do not confirm that a carrier can serve every home in {area}. Availability, equipment and installation depend on the complete service address.</>}</p>
     <div className="grid md:grid-cols-2 gap-6 mt-6">
       <article className="border border-slate-200 rounded-lg p-5">
         <h3 className="font-bold text-lg">{profile?.focus || 'Prepare for your availability check'}</h3>
         <p className="mt-3 leading-relaxed text-slate-600">{profile?.advice || 'Have your street address, apartment or unit number, ZIP code and preferred activation date ready. A city or ZIP search cannot confirm service at an individual home.'}{profile?.resource && <> <a className="underline" href={profile.resource.url} target="_blank" rel="noopener noreferrer">{profile.resource.label}</a>.</>}</p>
         <h3 className="font-bold mt-5">Questions to ask before ordering</h3>
         <ul className="list-disc pl-5 space-y-2 mt-3 text-slate-600">{questions.map(q => <li key={q}>{q}</li>)}</ul>
+        {comparison && <ul className="mt-4 space-y-3 text-blue-700 underline">{comparison.sources.map(source => <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}</a></li>)}</ul>}
       </article>
       <article className="border border-slate-200 rounded-lg p-5">
         <h3 className="font-bold text-lg">Check coverage and plan disclosures</h3>

@@ -13,7 +13,7 @@ export function WidgetExperience({ routeData, isPaidLocal, cityName, state, zip,
   state = state || initialRoute?.state || '';
   zip = zip || initialRoute?.zip || '';
   routeData = initialRoute;
-  const city = cityName && !/^your (area|local)$/i.test(cityName) ? cityName : '';
+  const city = !['state', 'compare'].includes(routeData?.routeType) && state !== 'USA' && cityName && !/^your (area|local)$/i.test(cityName) ? cityName : '';
   const marketZip = zip || CURATED_CITIES.find(item => item.state === state && item.city.toLowerCase() === city.toLowerCase())?.zip || '';
   const cities = CURATED_CITIES.filter(item => item.state === state).slice(0, 12);
   useEffect(() => {
@@ -48,10 +48,10 @@ export function WidgetExperience({ routeData, isPaidLocal, cityName, state, zip,
           <p className="widget-intro-copy">Compare prices and speeds, then sign up online.</p>
         </section>
         <section id="internet-plans" tabIndex={-1} className="widget-shell widget-results" aria-label="Internet plan comparison">
-          <CarrierLookupWidget key={window.location.pathname} zip={marketZip} city={city} state={state} />
+          <CarrierLookupWidget key={window.location.pathname} zip={marketZip} city={city} state={state === 'USA' ? '' : state} />
           <p className="widget-disclosure">Comparison results and provider contact options are supplied by Allconnect / MyFinance. Information entered into the tool is handled by that service. Review its advertiser disclosure and privacy policy. Confirm final availability, prices and installation with the selected provider.</p>
         </section>
-        <div id="shopping-help" tabIndex={-1} className="widget-local-guide"><LocalMarketGuide widgetMode cityName={city} state={state} zip={zip} /></div>
+        <div id="shopping-help" tabIndex={-1} className="widget-local-guide"><LocalMarketGuide widgetMode routeData={routeData} cityName={city} state={state} zip={zip} /></div>
         <section className="widget-shell widget-guide" id="moving-guide" tabIndex={-1}>
           <div><h2>Moving to a new address?</h2><p>Check your new home before cancelling your current service. Include your unit number and ask your selected provider about self-installation, equipment delivery and available installation dates.</p><a href="#internet-plans">Check plans for your new home</a></div>
         </section>

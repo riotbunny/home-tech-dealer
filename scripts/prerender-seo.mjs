@@ -1,8 +1,9 @@
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import { CURATED_CITIES, US_STATES, createCitySlug, resolveLocationRoute } from '../src/data/usCitiesData.js';
+import { CURATED_CITIES, US_STATES, POPULAR_CARRIER_HUBS, createCitySlug, resolveLocationRoute } from '../src/data/usCitiesData.js';
 import { LOCAL_GUIDES, getLocalGuide } from '../src/data/localGuides.js';
 import { getPageMetadata, getPageSchema } from '../src/services/seoMetadata.js';
+import { getComparisonGuide } from '../src/data/comparisonGuides.js';
 
 const base = await readFile('dist/index.html', 'utf8');
 // Unrendered routes must not inherit the homepage's canonical annotation.
@@ -10,6 +11,9 @@ await writeFile('dist/app.html', base);
 const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const extraZipPages = ['/internet/tx/houston/77031', '/internet/tx/houston/77268', '/internet/ky/louisville/40214', '/internet/tx/houston/77033', '/internet/oh/columbus/43216', '/internet/tn/lafayette/37083', '/internet/va/iron-gate/24448'];
 const paths = new Set(['/', ...US_STATES.map(s => `/internet/${s.code.toLowerCase()}`), ...CURATED_CITIES.map(c => `/internet/${c.state.toLowerCase()}/${createCitySlug(c.city)}`), ...Object.keys(LOCAL_GUIDES).map(key => `/internet/${key}`), ...extraZipPages]);
+// These national provider URLs already resolve and appear in Search Console.
+// Give them their own initial canonical instead of the generic SPA fallback.
+for (const provider of POPULAR_CARRIER_HUBS) paths.add(`/providers/${provider.carrierId}`);
 // Render every published sitemap destination, not just the curated priority set.
 // Keep the sitemap and routing data as the source of truth; do not invent URLs.
 for (const file of (await readdir('public')).filter(name => /^sitemap-.+\.xml$/.test(name)).sort()) {
@@ -27,17 +31,20 @@ for (const file of (await readdir('public')).filter(name => /^sitemap-.+\.xml$/.
 function render(data) {
   const meta = getPageMetadata(data);
   const isState = data?.routeType === 'state';
-  const area = isState ? data.stateName : data ? `${data.cityName}, ${data.state}${data.zip ? ` ${data.zip}` : ''}` : 'Your Area';
-  const profile = getLocalGuide(data?.cityName, data?.state);
+  const area = isState ? data.stateName : data && data.state !== 'USA' ? `${data.cityName}, ${data.state}${data.zip ? ` ${data.zip}` : ''}` : 'Your Area';
+  const comparison = getComparisonGuide(data);
+  const profile = comparison || getLocalGuide(data?.cityName, data?.state);
   const cities = CURATED_CITIES.filter(c => c.state === data?.state).slice(0, 12);
   return `<header style="padding:24px"><a href="/"><img src="/hometechdealer-logo.png" alt="HomeTechDealer" width="205" height="54"></a></header>
   <main style="max-width:1100px;margin:auto;padding:24px;font-family:Arial,sans-serif">
   <h1>Your Home. Your Budget. Your Internet.</h1>
   <p>Compare prices and speeds, then sign up online.</p><section id="internet-plans"><h2>Compare internet plans for your home</h2><p>Use the Allconnect / MyFinance comparison tool on this page to enter your service address, review local options and connect with a selected provider. JavaScript is required to load the tool.</p><noscript><p>Please enable JavaScript to use the carrier comparison tool.</p></noscript></section>
-  <h2>Internet ordering guide for ${escape(area)}</h2>
+  <h2>${escape(comparison?.title || `Internet ordering guide for ${area}`)}</h2>
+  ${comparison ? `<p>${escape(comparison.note)}</p>` : ''}
   <h3>${escape(profile?.focus || 'Prepare for an address-specific availability check')}</h3>
   <p>${escape(profile?.advice || 'Have your complete street address, apartment or unit number, ZIP and preferred activation date ready. A city or ZIP listing does not confirm service at an individual home.')}${profile?.resource ? ` <a class="underline" href="${escape(profile.resource.url)}" target="_blank" rel="noopener noreferrer">${escape(profile.resource.label)}</a>.` : ''}</p>
   <ul>${(profile?.questions || ['Which carriers can take an order at my exact address?', 'What are the monthly price, equipment fees and contract terms?', 'Is self-installation possible, or is an appointment required?']).map(q => `<li>${escape(q)}</li>`).join('')}</ul>
+  ${comparison ? `<ul>${comparison.sources.map(source => `<li><a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.label)}</a></li>`).join('')}</ul>` : ''}
   <h2>Research coverage and plan terms</h2><p>Provider availability, pricing and installation vary by address. Confirm order eligibility with the selected carrier.</p>
   <p><a href="https://broadbandmap.fcc.gov/">FCC National Broadband Map</a> · <a href="https://www.fcc.gov/broadbandlabels">FCC Broadband Consumer Labels</a></p>
   ${cities.length ? `<nav aria-label="City guides"><h2>Explore ${escape(data.stateName || data.state)} cities</h2>${cities.map(c => `<p><a href="/internet/${c.state.toLowerCase()}/${createCitySlug(c.city)}">${escape(c.city)}, ${c.state}</a></p>`).join('')}</nav>` : ''}

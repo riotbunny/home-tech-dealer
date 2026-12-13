@@ -23,13 +23,13 @@ export function BreadcrumbNav({ routeData, onNavigate }) {
   } else if (routeType === 'compare') {
     const nameA = routeData.compData?.nameA || (routeData.carrierA || 'Spectrum').toUpperCase();
     const nameB = routeData.compData?.nameB || (routeData.carrierB || 'AT&T').toUpperCase();
-    crumbs.push({ label: 'Plan Comparisons', path: '/#plans-marketplace' });
+    crumbs.push({ label: 'Plan Comparisons', path: '/#internet-plans' });
     crumbs.push({ label: `${nameA} vs ${nameB}`, path: routeData.canonicalPath || `/compare/${routeData.carrierA}-vs-${routeData.carrierB}`, active: true });
   } else if (routeType === 'provider') {
     const carrierName = (routeData.carrierId || 'Provider').toUpperCase();
-    crumbs.push({ label: 'All Providers', path: '/#providers-directory' });
+    crumbs.push({ label: 'All Providers', path: '/#internet-plans' });
     crumbs.push({ label: carrierName, path: `/providers/${routeData.carrierId}` });
-    if (cityName && cityName !== 'USA') {
+    if (cityName && cityName !== 'Your Area' && stateCode !== 'USA') {
       crumbs.push({ label: `${cityName}, ${stateCode}`, path: routeData.canonicalPath, active: true });
     }
   } else if (routeType === 'tech') {

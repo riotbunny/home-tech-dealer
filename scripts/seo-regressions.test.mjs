@@ -89,7 +89,7 @@ test('every published sitemap destination has local SEO in initial HTML, without
       const schema = html.match(/<script id="pseo-jsonld" type="application\/ld\+json">([\s\S]*?)<\/script>/);
       assert(schema, destination);
       assert.deepEqual(JSON.parse(schema[1]), getPageSchema(data), destination);
-      assert(html.includes('Internet ordering guide for '), destination);
+      assert(html.includes(data?.routeType === 'compare' ? 'internet buying guide' : 'Internet ordering guide for '), destination);
       if (data?.routeType === 'city') {
         assert(html.includes(escape(`${data.cityName}, ${data.state}${data.zip ? ` ${data.zip}` : ''}`)), destination);
       }

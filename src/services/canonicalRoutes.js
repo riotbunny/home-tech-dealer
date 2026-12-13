@@ -30,6 +30,9 @@ export function canonicalInternetPath(pathname, postalRoutes = {}, cityStates = 
   }
   if (parts.length < 3 || parts.length > 4) return pathname;
   let [, state, city, zip] = parts;
+  // Old city-only aliases sometimes repeated the literal placeholder "us".
+  // Resolve only an unambiguous postal-city mapping; never guess a state.
+  if (state === 'us') city = city.replace(/(?:-us)+$/, '');
   if (state === 'us') state = postalRoutes[zip]?.[0] || stateForZip(zip)?.toLowerCase() || cityStates[city] || state;
   if (!/^[a-z]{2}$/.test(state) || state === 'us') return pathname;
   if (city.endsWith(`-${state}`)) city = city.slice(0, -3);
