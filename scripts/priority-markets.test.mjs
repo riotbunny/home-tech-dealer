@@ -4,6 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { LOCAL_GUIDES, getLocalGuide } from '../src/data/localGuides.js';
 import { PRIORITY_MARKET_GUIDES } from '../src/data/priorityMarketGuides.js';
 import { resolveLocationRoute } from '../src/data/usCitiesData.js';
+import { getLongTailGuide } from '../src/data/longTailPageGuides.js';
 
 const selection = JSON.parse(readFileSync('seo/priorityMarkets.json', 'utf8'));
 const published = new Set(readdirSync('public').filter(f => /^sitemap-.+\.xml$/.test(f))
@@ -86,12 +87,13 @@ test('every selected guide and its questions appear in initial HTML on its exist
     normalized.add(text);
     const marketPaths = [...published].filter(path => path.split('/').slice(2, 4).join('/') === market.key);
     for (const path of marketPaths) {
+      const effectiveGuide = getLongTailGuide(resolveLocationRoute(path)) || guide;
       const html = readFileSync(`dist${path}/index.html`, 'utf8');
-      for (const value of [guide.focus, guide.advice, ...guide.questions]) {
+      for (const value of [effectiveGuide.focus, effectiveGuide.advice, ...effectiveGuide.questions]) {
         assert(html.includes(escape(value)), `Missing content before JavaScript: ${path}`);
       }
-      if (guide.resource) {
-        assert(html.includes(`href="${escape(guide.resource.url)}" target="_blank" rel="noopener noreferrer">${escape(guide.resource.label)}</a>`),
+      if (effectiveGuide.resource) {
+        assert(html.includes(`href="${escape(effectiveGuide.resource.url)}" target="_blank" rel="noopener noreferrer">${escape(effectiveGuide.resource.label)}</a>`),
           `Missing attributed resource before JavaScript: ${path}`);
       }
       checked++;

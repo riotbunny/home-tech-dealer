@@ -4,6 +4,7 @@ import {readFileSync, readdirSync} from 'node:fs';
 import {getLocalGuide} from '../src/data/localGuides.js';
 import {ADDITIONAL_MARKET_GUIDES} from '../src/data/additionalMarketGuides.js';
 import {resolveLocationRoute} from '../src/data/usCitiesData.js';
+import {getLongTailGuide} from '../src/data/longTailPageGuides.js';
 
 const batch=JSON.parse(readFileSync('seo/crawledMarketBatch2.json','utf8'));
 const published=readdirSync('public').filter(f=>/^sitemap-.+\.xml$/.test(f)).flatMap(f=>[...readFileSync(`public/${f}`,'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname));
@@ -32,7 +33,7 @@ test('all 94 existing batch destinations include sourced guidance before JavaScr
   for(const market of batch.selection){
     for(const path of published.filter(p=>p.split('/').slice(2,4).join('/')===market.key)){
       const route=resolveLocationRoute(path);
-      const guide=getLocalGuide(route.cityName,route.state);
+      const guide=getLongTailGuide(route)||getLocalGuide(route.cityName,route.state);
       const html=readFileSync(`dist${path}/index.html`,'utf8');
       for(const value of [guide.focus,guide.advice,...guide.questions,guide.resource.url])assert(html.includes(escape(value)),`${path}: ${value}`);
       assert.equal(guide.questions.length,3);

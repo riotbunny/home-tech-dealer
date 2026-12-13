@@ -4,11 +4,12 @@ import { CURATED_CITIES, POPULAR_CARRIER_HUBS, createCitySlug } from '../data/us
 import { getLocalGuide } from '../data/localGuides';
 import { DEFAULT_PHONE_NUMBER } from '../services/catalogService';
 import { getComparisonGuide } from '../data/comparisonGuides';
+import { getLongTailGuide } from '../data/longTailPageGuides';
 
 export function LocalMarketGuide({ widgetMode = false, routeData, cityName = '', state = '', zip = '', phoneNumber = DEFAULT_PHONE_NUMBER }) {
   const area = cityName && cityName !== 'Your Area' ? `${cityName}${state ? `, ${state}` : ''}` : 'Your Area';
   const comparison = getComparisonGuide(routeData);
-  const profile = comparison || getLocalGuide(cityName, state);
+  const profile = comparison || getLongTailGuide(routeData) || getLocalGuide(cityName, state);
   const nearby = CURATED_CITIES.filter(c => c.state === state && c.city.toLowerCase() !== cityName.toLowerCase()).slice(0, 6);
   const providerGuides = POPULAR_CARRIER_HUBS.filter(c=>c.state===state&&c.city.toLowerCase()===cityName.toLowerCase());
   const questions = profile?.questions || ['Which carriers can take an order at my exact address?', 'What are the monthly price, equipment fees and contract terms?', 'Is self-installation possible, or is a technician appointment needed?'];

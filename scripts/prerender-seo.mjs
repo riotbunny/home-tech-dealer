@@ -6,6 +6,7 @@ import { getPageMetadata, getPageSchema } from '../src/services/seoMetadata.js';
 import { getComparisonGuide } from '../src/data/comparisonGuides.js';
 import { buildMarketDirectories, directoryGroups, hasPublishedStateHub } from '../src/services/marketDirectory.js';
 import territoryLinks from '../seo/territoryLinks.json' with {type:'json'};
+import { getLongTailGuide } from '../src/data/longTailPageGuides.js';
 
 const base = await readFile('dist/index.html', 'utf8');
 // Unrendered routes must not inherit the homepage's canonical annotation.
@@ -54,7 +55,7 @@ function render(data) {
   const isState = data?.routeType === 'state';
   const area = isState ? data.stateName : data && data.state !== 'USA' ? `${data.cityName}, ${data.state}${data.zip ? ` ${data.zip}` : ''}` : 'Your Area';
   const comparison = getComparisonGuide(data);
-  const profile = comparison || getLocalGuide(data?.cityName, data?.state);
+  const profile = comparison || getLongTailGuide(data) || getLocalGuide(data?.cityName, data?.state);
   const cities = CURATED_CITIES.filter(c => c.state === data?.state).slice(0, 12);
   const providerGuides=POPULAR_CARRIER_HUBS.filter(c=>c.state===data?.state&&c.city.toLowerCase()===data?.cityName?.toLowerCase());
   return `<header style="padding:24px"><a href="/"><img src="/hometechdealer-logo.png" alt="HomeTechDealer" width="205" height="54"></a></header>
