@@ -45,8 +45,8 @@ export function WidgetExperience({ routeData, isPaidLocal, cityName, state, zip,
       <main>
         {!isPaidLocal && <BreadcrumbNav routeData={routeData} onNavigate={onNavigateCity} />}
         <section className="widget-shell widget-intro">
-          <h1>Your Home. Your Budget. Your Internet.</h1>
-          <p className="widget-intro-copy">Compare prices and speeds, then sign up online.</p>
+          <h1>Find internet that fits your home and budget.</h1>
+          <p className="widget-intro-copy">Check options for your address, compare prices and speeds, and sign up online.</p>
         </section>
         <section id="internet-plans" tabIndex={-1} className="widget-shell widget-results" aria-label="Internet plan comparison">
           <CarrierLookupWidget key={window.location.pathname} zip={marketZip} city={city} state={state === 'USA' ? '' : state} />

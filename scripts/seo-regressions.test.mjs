@@ -60,8 +60,8 @@ test('priority pages ship real HTML titles, canonicals and useful text before Ja
   for (const path of ['internet/tx/houston/77031', 'internet/la', 'internet/ky/louisville/40214']) {
     const html = readFileSync(`dist/${path}/index.html`, 'utf8');
     assert(html.includes(`href="https://www.hometechdealer.com/${path}"`));
-    assert(html.includes('Your Home. Your Budget. Your Internet.'));
-    assert(html.includes('Compare prices and speeds, then sign up online.'));
+    assert(html.includes('Find internet that fits your home and budget.'));
+    assert(html.includes('Check options for your address, compare prices and speeds, and sign up online.'));
     assert(html.includes('FCC National Broadband Map'));
     assert(!html.includes('aggregateRating'));
     assert(html.includes('AW-16641283046'));
