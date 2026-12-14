@@ -40,14 +40,39 @@ const variants = {
 
 const labelResource = { label: 'FCC guide to comparing broadband-label information', url: 'https://docs.fcc.gov/public/attachments/DOC-401799A1.pdf' };
 
+// Additional existing pages reviewed against November 15–December 12 queries.
+// Keep these exact-path additions separate from the original 137-page batch.
+const additionalPageGuides = {
+  '/internet/tx/dallas/75204': {
+    focus: 'Compare Dallas home internet by connection and total cost',
+    advice: 'For a Dallas home, start with the plans returned for the complete street and unit address. Compare the connection offered, typical upload and download performance, and the recurring bill with required equipment. If fiber is offered, confirm that it reaches the residence and ask what installation work is needed. For a rental, check whether internet is already included and who arranges installer access. Compare introductory and ongoing prices, including payment or bundle conditions, before choosing a plan that fits your household.',
+    topics: ['availability', 'fiber', 'cost']
+  },
+  '/internet/il/chicago/60601': {
+    focus: 'Compare Chicago fiber and home internet at your address',
+    advice: 'For a Chicago apartment or house, check the exact residence and unit before comparing fiber with other home internet options. A city-level fiber listing does not establish that a connection reaches your unit. Compare the quoted upload and download performance, required equipment and ongoing bill. Ask building management whether internet is included, who can access the wiring and whether new installation work needs approval. Buying a router changes the equipment inside the home; it does not establish a different internet connection to the property.',
+    topics: ['fiber', 'apartment', 'cost']
+  }
+};
+
 export function getLongTailGuide(route) {
-  if (route?.routeType !== 'city' || !reviewedPaths.has(route.canonicalPath)) return null;
+  if (route?.routeType !== 'city') return null;
+  const additional = additionalPageGuides[route.canonicalPath];
+  if (!reviewedPaths.has(route.canonicalPath) && !additional) return null;
   const [, , state, city, zip] = route.canonicalPath.split('/');
   // Reject stale/mismatched route data instead of leaking another location's copy.
   if (String(route.state).toLowerCase() !== state || createCitySlug(route.cityName || '') !== city || (route.zip || '') !== (zip || '')) return null;
+  const base = getLocalGuide(route.cityName, route.state);
+  if (additional) return {
+    city: route.cityName,
+    state: route.state,
+    focus: additional.focus,
+    advice: [additional.advice, base?.resource ? base.advice : ''].filter(Boolean).join(' '),
+    questions: additional.topics.map(topic => LONG_TAIL_TOPICS[topic]),
+    resource: base?.resource || labelResource
+  };
   const note = LONG_TAIL_MARKET_NOTES[`${state}/${city}`];
   if (!note) return null;
-  const base = getLocalGuide(route.cityName, route.state);
   const variant = variants[route.canonicalPath];
   const topics = variant ? variant.slice(1) : note.slice(2);
   const advice = [note[1], base?.resource ? base.advice : ''].filter(Boolean).join(' ');

@@ -11,7 +11,7 @@ import {getPageMetadata, getPageSchema} from '../src/services/seoMetadata.js';
 const published=new Set(readdirSync('public').filter(f=>/^sitemap-.+\.xml$/.test(f)).flatMap(f=>[...readFileSync(`public/${f}`,'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(m[1]).pathname)));
 const escape=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-test('long-tail content covers exactly the 137 reviewed existing pages and 115 markets',()=>{
+test('original long-tail batch preserves its 137 reviewed existing pages and 115 markets',()=>{
   assert.equal(LONG_TAIL_PAGE_PATHS.length,137);
   assert.equal(new Set(LONG_TAIL_PAGE_PATHS).size,137);
   assert.equal(Object.keys(LONG_TAIL_MARKET_NOTES).length,115);

@@ -4,7 +4,15 @@ export const SITE_ORIGIN = 'https://www.hometechdealer.com';
 const PAGE_TITLE_OVERRIDES = {
   '/compare/att-vs-comcast': 'AT&T vs Xfinity (Comcast) Internet | HomeTechDealer',
   '/internet/va/iron-gate/24448': 'Iron Gate, VA Internet | Check Fiber & Other Plans',
-  '/internet/ar/clarkedale/72325': 'Clarkedale, AR Internet | Check Fiber Availability'
+  '/internet/ar/clarkedale/72325': 'Clarkedale, AR Internet | Check Fiber Availability',
+  '/internet/tx/dallas/75204': 'Dallas Internet Providers | Compare Home Plans & Costs',
+  '/internet/fl/miami/33134': 'Miami Internet Providers | Check Fiber & Compare Plans',
+  '/internet/il/chicago/60601': 'Chicago Internet Providers | Check Fiber & Home Plans'
+};
+const PAGE_DESCRIPTION_OVERRIDES = {
+  '/internet/tx/dallas/75204': 'Compare home internet options for your Dallas address, including fiber where offered. Review ongoing prices, equipment and installation, then order online.',
+  '/internet/fl/miami/33134': 'Compare home internet plans for your Miami address, check fiber options where offered, and review prices and speeds before signing up online.',
+  '/internet/il/chicago/60601': 'Compare fiber and other home internet options for your Chicago apartment or house. Check your address, review plan terms and order online.'
 };
 export const HOME_METADATA = {
   title: 'HomeTechDealer | Internet Providers, Promotions & Installation Options',
@@ -32,7 +40,7 @@ export function getPageMetadata(data, phone = '1(855)215-8469') {
     title = `Internet Providers in ${place} | Promotions & Setup | HomeTechDealer`;
     description = `Looking for internet in ${place}? Compare providers, prices and speeds with the carrier comparison tool. Check your address for relevant offers and installation options.`;
   }
-  return { title: PAGE_TITLE_OVERRIDES[data.canonicalPath] || title, description, canonical: `${SITE_ORIGIN}${data.canonicalPath}` };
+  return { title: PAGE_TITLE_OVERRIDES[data.canonicalPath] || title, description: PAGE_DESCRIPTION_OVERRIDES[data.canonicalPath] || description, canonical: `${SITE_ORIGIN}${data.canonicalPath}` };
 }
 
 export function getPageSchema(data, phone) {
