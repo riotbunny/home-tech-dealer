@@ -9,3 +9,9 @@
 .quote-grid input:disabled{background:#f1f4f7}
 .quote-box summary,.quote-box a,.widget-intro .quote-link{display:block;padding:10px 0;cursor:pointer;color:#164d99;text-decoration:underline}
 @media(max-width:620px){.quote-grid{grid-template-columns:1fr}.quote-box{padding:16px;margin:18px 10px}}
+
+a.quote-button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;max-width:100%;padding:11px 19px;margin-top:14px;border-radius:9px;color:#fff;background:#1949cf;font-size:15px;line-height:1.45;font-weight:600;text-decoration:none;text-align:center;box-shadow:0 2px 4px #163c9326}
+a.quote-button::after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+a.quote-button:hover{background:#12369d;color:#fff;text-decoration:none}
+a.quote-button:focus-visible{outline:3px solid #142c53;outline-offset:3px}
+@media(max-width:520px){a.quote-button{width:100%}}

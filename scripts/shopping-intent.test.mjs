@@ -61,8 +61,8 @@ test('local headings precede the widget and help controls stay out of snippets',
   assert(readFileSync('src/components/CarrierLookupWidget.jsx', 'utf8').includes('className="carrier-lookup-retry" data-nosnippet=""'));
 });
 
-test('the new introductions do not leak to other ZIPs, comparison pages, homepage or PPC', () => {
-  for (const path of ['/', '/internet/local', '/internet/tx/houston/77031', '/internet/tx/houston/77002', '/internet/tx/houston', '/internet/tx/dallas/75202', '/compare/starlink-vs-viasat', '/compare/optimum-vs-verizon']) {
+test('the new introductions do not leak to other ZIPs, homepage or PPC', () => {
+  for (const path of ['/', '/internet/local', '/internet/tx/houston/77031', '/internet/tx/houston/77002', '/internet/tx/houston', '/internet/tx/dallas/75202']) {
     assert.equal(getPageIntroduction(resolveLocationRoute(path)).headline, 'Find internet that fits your home and budget.', path);
   }
   const source = readFileSync('src/components/WidgetExperience.jsx', 'utf8');

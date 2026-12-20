@@ -1,5 +1,13 @@
 // Exact-page editorial copy. These entries do not create routes or seed a location.
 const introductions = {
+  '/compare/starlink-vs-viasat': {
+    headline: 'Starlink vs Viasat home internet',
+    summary: 'Looking for satellite internet at home? Compare Starlink and Viasat equipment, installation and monthly charges to see which fits your first-year budget.'
+  },
+  '/compare/optimum-vs-verizon': {
+    headline: 'Optimum vs Verizon home internet',
+    summary: 'Check Optimum and Verizon plans at your address. Compare speeds for streaming and working from home, then see how much a switch could save you.'
+  },
   '/internet/tx/brownsville/78522': {
     headline: 'Internet providers in Brownsville, TX 78522',
     summary: 'Enter your street address to check available plans. Compare monthly prices, speeds and equipment fees before you order.'
@@ -30,11 +38,11 @@ const introductions = {
   },
   '/compare/verizon-vs-tmobile': {
     headline: 'Verizon or T-Mobile for gaming?',
-    summary: 'Neither carrier has the lowest ping everywhere. Compare typical latency in milliseconds on each home plan’s Broadband Facts label. Lower is better for gaming.'
+    summary: 'Looking for smoother online gaming? Check Verizon and T-Mobile home internet options near you, then compare lag and monthly costs before you switch.'
   },
   '/compare/att-vs-comcast': {
     headline: 'AT&T vs Xfinity internet',
-    summary: 'Check whether AT&T offers Fiber or Internet Air at your address. Compare that specific plan with Xfinity on upload speed, equipment fees and first-year cost.'
+    summary: 'See which AT&T and Xfinity plans you can get at home. Compare speeds and add in equipment fees to find the better first-year deal.'
   },
   '/internet/tx/dallas/75201': {
     headline: 'Compare cable internet and TV options in Dallas 75201',
@@ -46,19 +54,19 @@ const introductions = {
   },
   '/compare/frontier-vs-spectrum': {
     headline: 'Frontier vs Spectrum: compare home internet',
-    summary: 'Start with the connection offered at your address. Compare fiber or cable, upload speeds and the full monthly bill before choosing a plan.'
+    summary: 'Is faster internet worth a higher bill? Check Frontier and Spectrum options at your address and compare a year of service at each speed.'
   },
   '/compare/earthlink-vs-att': {
     headline: 'EarthLink vs AT&T: compare plans, costs and support',
-    summary: 'Similar speeds do not guarantee the same deal. Compare the connection, equipment, billing and support included in each offer for your address.'
+    summary: 'Compare EarthLink and AT&T offers for your home. Check what each monthly price includes and who will help if you need support.'
   },
   '/compare/cox-vs-att': {
     headline: 'Cox vs AT&T: compare your home internet options',
-    summary: 'Cox is now Spectrum. Compare the connection and terms in your current quote with the AT&T product available at your address.'
+    summary: 'Shopping around after a change to your Cox bill? Check AT&T options at your address and compare a new quote with what you pay today.'
   },
   '/compare/spectrum-vs-att': {
     headline: 'Spectrum vs AT&T: compare connections and costs',
-    summary: 'Check whether your AT&T option is Fiber or Internet Air, then compare it with the Spectrum connection, upload speeds and total price offered at your address.'
+    summary: 'Could switching between Spectrum and AT&T lower your bill? Check plans at your address and compare what you would pay after introductory pricing ends.'
   }
 };
 

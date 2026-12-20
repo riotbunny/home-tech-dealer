@@ -24,7 +24,10 @@ test('all catalog internet names are selectable and every published pair has one
     const path='/compare/'+c.id;
     assert.equal(middleware(new Request('https://www.hometechdealer.com'+path,{headers:{'x-vercel-ip-country':'US'}})),undefined);
     assert(showQuotes(resolveLocationRoute(path)));
-    assert(readFileSync('dist'+path+'/index.html','utf8').includes('id="quote-cost"'));
+    const html = readFileSync('dist'+path+'/index.html','utf8');
+    assert(html.includes('id="quote-cost"'));
+    assert(html.includes('<a class="quote-button" href="#quote-cost">Compare first-year costs</a>'));
+    assert(!html.includes('<h1>Find internet that fits your home and budget.</h1>'));
   }
   assert.equal(seen.size,16);
   assert(!showQuotes(resolveLocationRoute('/internet/local')));

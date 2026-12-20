@@ -51,7 +51,7 @@ export function WidgetExperience({ routeData, isPaidLocal, cityName, state, zip,
         <section className="widget-shell widget-intro">
           <h1>{introduction.headline}</h1>
           <p className="widget-intro-copy">{introduction.summary}</p>
-          {!isPaidLocal && showQuotes(routeData) && <a className="quote-link" href="#quote-cost">Compare two quotes for the first year</a>}
+          {!isPaidLocal && showQuotes(routeData) && <a className={routeData.routeType === 'compare' ? 'quote-button' : 'quote-link'} href="#quote-cost">{routeData.routeType === 'compare' ? 'Compare first-year costs' : 'Compare two quotes for the first year'}</a>}
         </section>
         <section id="internet-plans" tabIndex={-1} className="widget-shell widget-results" aria-label="Internet plan comparison">
           <CarrierLookupWidget key={window.location.pathname} zip={marketZip} city={city} state={state === 'USA' ? '' : state} />
