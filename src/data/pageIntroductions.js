@@ -1,5 +1,9 @@
 // Exact-page editorial copy. These entries do not create routes or seed a location.
 const introductions = {
+  '/internet/tx/dallas/75201': {
+    headline: 'Compare cable internet and TV options in Dallas',
+    summary: 'Find internet plans for your Dallas address. If you also want TV, compare channels, equipment and the full package price with your selected provider.'
+  },
   '/internet/tx/houston/77033': {
     headline: 'Compare internet providers in Houston',
     summary: 'Check plans for your Houston address, compare prices, speeds and equipment costs, then sign up online.'

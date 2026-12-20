@@ -2,6 +2,7 @@ import { normalizeStateCode } from './geoLocation.js';
 
 export const SITE_ORIGIN = 'https://www.hometechdealer.com';
 const PAGE_TITLE_OVERRIDES = {
+  '/internet/tx/dallas/75201': 'Dallas Cable Internet & TV Packages | Compare Options',
   '/internet/tx/houston/77033': 'Houston Internet Providers | Compare Plans at Your Address',
   '/compare/frontier-vs-spectrum': 'Frontier vs Spectrum Internet | Fiber, Costs & Uploads',
   '/compare/earthlink-vs-att': 'EarthLink vs AT&T Internet | Costs, Support & Plans',
@@ -15,6 +16,7 @@ const PAGE_TITLE_OVERRIDES = {
   '/internet/il/chicago/60601': 'Chicago Internet Providers | Check Fiber & Home Plans'
 };
 const PAGE_DESCRIPTION_OVERRIDES = {
+  '/internet/tx/dallas/75201': 'Compare cable internet and TV-package options for your Dallas address. Review channels, equipment, ongoing prices and internet-only alternatives before choosing.',
   '/internet/tx/houston/77033': 'Compare internet plans for your Houston address. Review connection types, upload and download speeds, equipment and ongoing costs before ordering online.',
   '/compare/frontier-vs-spectrum': 'Compare Frontier and Spectrum internet by connection type, upload speeds, equipment, installation and ongoing cost. Check which plans serve your address.',
   '/compare/earthlink-vs-att': 'Compare EarthLink and AT&T internet by connection, full monthly cost, equipment, billing and support. Check the terms for your exact address before ordering.',

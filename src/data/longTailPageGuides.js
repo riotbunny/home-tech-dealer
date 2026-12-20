@@ -43,6 +43,11 @@ const labelResource = { label: 'FCC guide to comparing broadband-label informati
 // Additional existing pages reviewed against November 15–December 12 queries.
 // Keep these exact-path additions separate from the original 137-page batch.
 const additionalPageGuides = {
+  '/internet/tx/dallas/75201': {
+    focus: 'Dallas cable and internet packages: compare the full bill',
+    advice: 'For a Dallas household in ZIP 75201, start by deciding whether you need internet only, TV only or both. Cable internet describes a connection; it does not mean a TV subscription is included. Check the full street and apartment address, then compare the internet-only total with any TV-and-internet package quoted by the selected provider. Include router rental, TV equipment, activation and any separately quoted broadcast or sports fees. List the channels, local stations and simultaneous streams you actually use, and compare buying those services separately. Check what the bill becomes after promotional discounts and whether a bundle requires another service. The tool above compares internet plans; confirm TV packages and channel availability with the selected provider.',
+    questions: ['Can I order internet without adding TV at my Dallas street and unit address?', 'What is the full monthly cost after promotional discounts, including equipment and any TV fees?', 'Which local channels, sports and streaming apps are included, and how many devices can watch at once?']
+  },
   '/internet/tx/houston/77033': {
     focus: 'Compare Houston internet by address, connection and full monthly cost',
     advice: 'For a Houston home in ZIP 77033, compare the plans accepted for your complete street and unit address rather than treating a city-wide provider list as proof of service. Check the connection type, typical upload and download performance, required equipment and total recurring bill. For video calls or large uploads, compare upload figures alongside download speed. Review the price after introductory discounts and any payment or bundle conditions. If you are moving, confirm activation at the new residence before cancelling your current connection. Affordability support is available separately from the shopping tool; Harris County\'s Digital Navigators can help residents research lower-cost options.',
@@ -73,7 +78,7 @@ export function getLongTailGuide(route) {
     state: route.state,
     focus: additional.focus,
     advice: [additional.advice, base?.resource ? base.advice : ''].filter(Boolean).join(' '),
-    questions: additional.topics.map(topic => LONG_TAIL_TOPICS[topic]),
+    questions: additional.questions || additional.topics.map(topic => LONG_TAIL_TOPICS[topic]),
     resource: base?.resource || labelResource
   };
   const note = LONG_TAIL_MARKET_NOTES[`${state}/${city}`];

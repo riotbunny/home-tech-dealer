@@ -9,7 +9,7 @@ import {getLocalGuide} from '../src/data/localGuides.js';
 import {getComparisonGuide} from '../src/data/comparisonGuides.js';
 import middleware from '../middleware.js';
 
-const targets = ['/internet/tx/houston/77033', ...['frontier-vs-spectrum', 'earthlink-vs-att', 'cox-vs-att', 'spectrum-vs-att'].map(id => `/compare/${id}`)];
+const targets = ['/internet/tx/houston/77033', ...['frontier-vs-spectrum', 'earthlink-vs-att', 'cox-vs-att', 'spectrum-vs-att'].map(id => `/compare/${id}`), '/internet/tx/dallas/75201'];
 const escape = value => value.replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 const inlineScripts = html => [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)].filter(m => !m[1].includes('src=') && !m[1].includes('ld+json')).map(m => m[0]);
 
@@ -50,11 +50,24 @@ test('Houston remains discoverable at its existing canonical destination and ret
 });
 
 test('the new introductions do not leak to other ZIPs, comparison pages, homepage or PPC', () => {
-  for (const path of ['/', '/internet/local', '/internet/tx/houston/77031', '/internet/tx/houston/77002', '/internet/tx/houston', '/internet/tx/dallas/75201', '/compare/att-vs-comcast', '/compare/verizon-vs-tmobile']) {
+  for (const path of ['/', '/internet/local', '/internet/tx/houston/77031', '/internet/tx/houston/77002', '/internet/tx/houston', '/internet/tx/dallas/75202', '/compare/att-vs-comcast', '/compare/verizon-vs-tmobile']) {
     assert.equal(getPageIntroduction(resolveLocationRoute(path)).headline, 'Find internet that fits your home and budget.', path);
   }
   const source = readFileSync('src/components/WidgetExperience.jsx', 'utf8');
   assert(source.includes('const introduction = getPageIntroduction(routeData);'));
   assert(source.includes('<h1>{introduction.headline}</h1>'));
   assert(source.includes('{introduction.summary}</p>'));
+});
+
+test('Dallas package guidance retains its local resource and stays distinct from adjacent Dallas pages', () => {
+  const guide = getLongTailGuide(resolveLocationRoute('/internet/tx/dallas/75201'));
+  const local = getLocalGuide('Dallas', 'TX');
+  assert(guide.advice.includes(local.advice));
+  assert.deepEqual(guide.resource, local.resource);
+  assert.equal(guide.questions.length, 3);
+  assert(guide.advice.split(/\s+/).length <= 230);
+  assert(guide.advice.includes('The tool above compares internet plans; confirm TV packages and channel availability with the selected provider.'));
+  for (const path of ['/internet/tx/dallas/75204', '/internet/tx/dallas/75202', '/internet/tx/dallas']) {
+    assert.notEqual(getPageIntroduction(resolveLocationRoute(path)).headline, getPageIntroduction(resolveLocationRoute('/internet/tx/dallas/75201')).headline);
+  }
 });
