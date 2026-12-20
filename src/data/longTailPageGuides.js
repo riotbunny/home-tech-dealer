@@ -43,6 +43,30 @@ const labelResource = { label: 'FCC guide to comparing broadband-label informati
 // Additional existing pages reviewed against November 15–December 12 queries.
 // Keep these exact-path additions separate from the original 137-page batch.
 const additionalPageGuides = {
+  '/internet/il/chicago': {
+    focus: 'How to check fiber availability in Chicago',
+    advice: 'Start with your street address on the FCC National Broadband Map and look for fiber under fixed broadband. Check the provider’s result for your unit, especially if the map shows a single point for an entire building. If the two results disagree, ask the provider to verify the unit and whether a technician can reach it. Compare typical uploads for video calls and backups. If cable is available sooner, weigh that installation date against the wait for fiber.',
+    topics: ['fiber', 'apartment', 'speed'],
+    reference: {label: 'AT&T fiber availability in Chicago', url: 'https://www.att.com/local/fiber/illinois/chicago'}
+  },
+  '/internet/id/boise/83703': {
+    focus: 'How to compare cable and fiber in Boise',
+    advice: 'Sparklight advertises fiber in Boise, so check which connection it quotes for your street. For cable, ask whether you can use your own compatible modem and whether the Wi-Fi router carries a separate fee. For fiber, ask whether installation requires a new wall terminal. Compare the same internet-only tier before adding TV. A $10 monthly equipment charge adds $120 over a year.',
+    topics: ['availability', 'cost', 'bundle'],
+    reference: {label: 'Sparklight service in Boise', url: 'https://www.sparklight.com/locations/boise-id'}
+  },
+  '/internet/pa/philadelphia/19107': {
+    focus: 'Comparing cable packages in Philadelphia 19107',
+    advice: 'If Xfinity appears for your address, request an internet-only quote and a second quote that includes the channels you watch. Ask whether the price includes TV boxes, local broadcasts and regional sports fees. Check whether your unit already has an active cable outlet before choosing self-installation. Confirm the installation charge if a technician must activate it.',
+    topics: ['bundle', 'cost', 'install'],
+    reference: {label: 'Xfinity service in Philadelphia', url: 'https://www.xfinity.com/local/pa/philadelphia'}
+  },
+  '/internet/tn/nashville/37201': {
+    focus: 'What does adding TV cost in Nashville?',
+    advice: 'If a Nashville provider offers a TV package, subtract the internet-only price from the bundle total at the same internet speed. Include the receivers for each screen and any required sports or broadcast fees. For example, a $115 bundle versus $70 for internet alone puts the extra cost of TV at $45 per month. Compare that amount with the streaming subscriptions you would actually cancel. Recheck both totals after discounts end.',
+    topics: ['bundle', 'cost', 'contract'],
+    reference: {label: 'Xfinity service in Nashville', url: 'https://www.xfinity.com/local/tn/nashville'}
+  },
   '/internet/tx/dallas/75201': {
     focus: 'Dallas cable and internet packages: compare the full bill',
     advice: 'For a Dallas household in ZIP 75201, start by deciding whether you need internet only, TV only or both. Cable internet describes a connection; it does not mean a TV subscription is included. Check the full street and apartment address, then compare the internet-only total with any TV-and-internet package quoted by the selected provider. Include router rental, TV equipment, activation and any separately quoted broadcast or sports fees. List the channels, local stations and simultaneous streams you actually use, and compare buying those services separately. Check what the bill becomes after promotional discounts and whether a bundle requires another service. The tool above compares internet plans; confirm TV packages and channel availability with the selected provider.',
@@ -59,8 +83,8 @@ const additionalPageGuides = {
     topics: ['availability', 'fiber', 'cost']
   },
   '/internet/il/chicago/60601': {
-    focus: 'Compare Chicago fiber and home internet at your address',
-    advice: 'For a Chicago apartment or house, check the exact residence and unit before comparing fiber with other home internet options. A city-level fiber listing does not establish that a connection reaches your unit. Compare the quoted upload and download performance, required equipment and ongoing bill. Ask building management whether internet is included, who can access the wiring and whether new installation work needs approval. Buying a router changes the equipment inside the home; it does not establish a different internet connection to the property.',
+    focus: 'Installing internet in a 60601 apartment',
+    advice: 'If your unit has a fiber terminal or cable outlet, give the provider the unit number and ask if the connection can be reactivated remotely. If a technician must visit, reserve access to the building’s telecom room and check whether management needs proof of insurance. Moving between units in the same building? Confirm the new unit separately before scheduling a transfer.',
     topics: ['fiber', 'apartment', 'cost']
   }
 };
@@ -77,6 +101,7 @@ export function getLongTailGuide(route) {
     city: route.cityName,
     state: route.state,
     focus: additional.focus,
+    reference: additional.reference,
     advice: [additional.advice, base?.resource ? base.advice : ''].filter(Boolean).join(' '),
     questions: additional.questions || additional.topics.map(topic => LONG_TAIL_TOPICS[topic]),
     resource: base?.resource || labelResource

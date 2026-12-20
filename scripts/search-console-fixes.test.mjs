@@ -15,7 +15,7 @@ test('all published destinations remain available; invalid pages return real 404
       assert.equal(middleware(req(new URL(url).pathname)),undefined,url); count++;
     }
   }
-  assert.equal(count,42359);
+  assert.equal(count,42367);
   for (const path of ['/seo-audit-nonexistent-page','/internet/tx/not-a-city/55555','/compare/fake-vs-fake','/providers/fake','/bad/index.html']) {
     assert.equal(middleware(req(path)).status,404,path);
     assert.equal(middleware(req(path)).headers.get('x-robots-tag'),'noindex, follow');

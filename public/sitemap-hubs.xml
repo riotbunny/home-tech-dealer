@@ -62,8 +62,8 @@
 
   <!-- Popular Head-to-Head Comparisons -->
   <url><loc>https://www.hometechdealer.com/compare/spectrum-vs-att</loc><lastmod>2026-12-12T00:00:00.000Z</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://www.hometechdealer.com/compare/att-vs-comcast</loc><lastmod>2026-12-12T00:00:00.000Z</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
-  <url><loc>https://www.hometechdealer.com/compare/verizon-vs-tmobile</loc><lastmod>2026-12-12T00:00:00.000Z</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.hometechdealer.com/compare/att-vs-comcast</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
+  <url><loc>https://www.hometechdealer.com/compare/verizon-vs-tmobile</loc><lastmod>2026-12-20</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://www.hometechdealer.com/compare/frontier-vs-spectrum</loc><lastmod>2026-12-12T00:00:00.000Z</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://www.hometechdealer.com/compare/cox-vs-att</loc><lastmod>2026-12-12T00:00:00.000Z</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
   <url><loc>https://www.hometechdealer.com/compare/starlink-vs-viasat</loc><lastmod>2026-12-12T00:00:00.000Z</lastmod><changefreq>weekly</changefreq><priority>0.85</priority></url>
@@ -80,4 +80,12 @@
   <url><loc>https://www.hometechdealer.com/providers/cox/phoenix-az</loc><lastmod>2026-09-04T00:00:00.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.hometechdealer.com/providers/starlink/denver-co</loc><lastmod>2026-09-04T00:00:00.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.hometechdealer.com/providers/earthlink/atlanta-ga</loc><lastmod>2026-09-04T00:00:00.000Z</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.hometechdealer.com/compare/att-vs-tmobile</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.hometechdealer.com/compare/spectrum-vs-tmobile</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.hometechdealer.com/compare/comcast-vs-tmobile</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.hometechdealer.com/compare/att-vs-verizon</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.hometechdealer.com/compare/spectrum-vs-verizon</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.hometechdealer.com/compare/comcast-vs-verizon</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.hometechdealer.com/compare/spectrum-vs-comcast</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://www.hometechdealer.com/compare/starlink-vs-tmobile</loc><lastmod>2026-12-20</lastmod></url>
 </urlset>

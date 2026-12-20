@@ -1,4 +1,5 @@
 import React from 'react';
+import { hasCityGuide } from '../services/marketDirectory';
 import { Home, ChevronRight } from 'lucide-react';
 import { createCitySlug } from '../data/usCitiesData';
 import { normalizeStateCode } from '../services/geoLocation';
@@ -40,9 +41,12 @@ export function BreadcrumbNav({ routeData, onNavigate }) {
   } else {
     // Standard City / ZIP vector
     crumbs.push({ label: stateName, path: normalizeStateCode(stateCode) ? `/internet/${stateCode.toLowerCase()}` : '/#state-directory' });
-    crumbs.push({ label: cityName, path: `/internet/${stateCode.toLowerCase()}/${citySlug}` });
+    const cityPath = `/internet/${stateCode.toLowerCase()}/${citySlug}`;
+    const linkCity = hasCityGuide(cityPath);
+    if (!zip || linkCity) crumbs.push({ label: cityName, path: cityPath });
     if (zip) {
-      crumbs.push({ label: `ZIP ${zip}`, path: routeData.canonicalPath || `/internet/${stateCode.toLowerCase()}/${citySlug}/${zip}`, active: true });
+      const label = linkCity ? `ZIP ${zip}` : `${cityName} ZIP ${zip}`;
+      crumbs.push({ label, path: routeData.canonicalPath || `${cityPath}/${zip}`, active: true });
     }
   }
 

@@ -1,11 +1,13 @@
 // Editorial guidance, not live offers. Original sources checked December 12, 2026; T-Mobile Fiber and Xfinity label guidance rechecked December 13, 2026.
 // Never infer that both providers are offered at the visitor's address.
+import { expandedComparisons } from './expandedComparisons.js';
 export const COMPARISON_GUIDES = {
+  ...Object.fromEntries(expandedComparisons.map(c=>[c.id,c.guide])),
   'verizon-vs-tmobile': {
-    focus: 'Verizon vs T-Mobile: check the connection before the speed',
-    advice: 'Verizon offers Fios fiber and fixed-wireless home internet; T-Mobile offers 5G home internet and a separate Fiber service in selected markets. Check which product is actually offered at your address before comparing them. For wireless plans, gateway placement and local network conditions matter alongside the advertised download range. For a fiber offer from either provider, compare the upload speed and installation requirements with the wireless option; do not assume either fiber product is offered locally.',
-    questions: ['Is each offer fiber to the home, 5G Home or another home-internet product?', 'What download and upload ranges apply to each address-qualified plan?', 'Where can I place the gateway, and what happens if indoor reception is weak?', 'Does the quoted bill require a separate mobile plan or payment discount?'],
-    sources: [{label:'Verizon home internet availability',url:'https://www.verizon.com/home/internet/fios-fastest-internet/availability/'},{label:'T-Mobile home internet eligibility',url:'https://www.t-mobile.com/home-internet/eligibility.html'},{label:'T-Mobile Fiber availability',url:'https://www.t-mobile.com/home-internet/fiber/availability'}]
+    focus: 'Which home internet plan has lower gaming latency?',
+    advice: 'Compare Verizon Fios or 5G Home with T-Mobile Fiber or 5G Home Internet only where offered. A 20 ms connection gets a response sooner than a 50 ms one, even if the second plan advertises more Mbps. Those numbers are examples. Actual ping also depends on the route to your game server. If you can test both connections, use the same console, server and evening time slot. Connect by Ethernet to isolate Wi-Fi issues. Watch for jitter (changes in ping) and packet loss during a match. For 5G, try a second gateway location and repeat the test while someone else streams.',
+    questions: ['Is each offer fiber to the home, 5G Home or another home-internet product?', 'What typical latency, download and upload speeds does each plan list?', 'Where can I place the gateway, and what happens if indoor reception is weak?', 'Does the quoted bill require a separate mobile plan or payment discount?'],
+    sources: [{label:'T-Mobile guide to latency',url:'https://www.t-mobile.com/home-internet/the-signal/speed/what-is-latency'},{label:'Verizon home internet availability',url:'https://www.verizon.com/home/internet/fios-fastest-internet/availability/'},{label:'T-Mobile home internet eligibility',url:'https://www.t-mobile.com/home-internet/eligibility.html'},{label:'T-Mobile Fiber availability',url:'https://www.t-mobile.com/home-internet/fiber/availability'}]
   },
   'cox-vs-att': {
     focus: 'Cox vs AT&T: match the current product and the complete bill',
@@ -27,7 +29,7 @@ export const COMPARISON_GUIDES = {
   },
   'att-vs-comcast': {
     focus: 'AT&T vs Xfinity (Comcast): compare the full bill and upload requirements',
-    advice: 'Start with an address check for each provider. Confirm which AT&T product and Xfinity connection are offered, then compare upload speed alongside the advertised download tier. If you upload work files or use several video calls at once, that distinction can matter more than choosing the largest download number. Use each quoted plan’s Broadband Facts label to compare typical download and upload speeds, latency, included data, monthly charges and one-time fees. Review introductory and ongoing charges, equipment, discount requirements and installation before switching.',
+    advice: 'First check the name of the AT&T service in your quote. Compare the typical upload speed printed on that plan’s Broadband Facts label with Xfinity’s, especially if you back up large files or take video calls. To compare one year of service, multiply each monthly price by the months it applies, then add equipment and one-time fees. For example, six months at $40 and six at $70 plus $60 installation costs $720 in year one, or $60 per month before any equipment and taxes. Use your own quotes and check what you will pay in month 13.',
     questions: ['Which AT&T product and Xfinity plan can I order at this address?', 'What upload speed applies to each qualified tier?', 'What is the bill with equipment and after the promotional period?', 'When will the new connection activate, and how do I return old equipment?'],
     sources: [{label:'AT&T internet availability',url:'https://www.att.com/internet/availability/'},{label:'Xfinity internet information',url:'https://www.xfinity.com/learn/internet-service'},{label:'Xfinity Broadband Facts labels',url:'https://www.xfinity.com/support/articles/broadband-mobile-facts-labels'}]
   },

@@ -1,5 +1,10 @@
 import publishedPageRoutes from '../../seo/pageRoutes.json' with {type:'json'};
 
+// Bethel also has a dedicated initial HTML page outside the current sitemap.
+export const extraCityHubs = ['/internet/nc/bethel'];
+const cityHubs = new Set([...publishedPageRoutes, ...extraCityHubs].filter(path => /^\/internet\/[a-z]{2}\/[^/]+$/.test(path)));
+export const hasCityGuide = path => cityHubs.has(path);
+
 const stateHubs=new Set(publishedPageRoutes.filter(path=>/^\/internet\/[a-z]{2}$/.test(path)));
 export const hasPublishedStateHub=state=>stateHubs.has(`/internet/${state}`);
 

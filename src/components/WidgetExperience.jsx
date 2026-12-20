@@ -1,3 +1,5 @@
+import { QuoteCalculator } from './QuoteCalculator';
+import { showQuotes } from '../data/quoteMath.js';
 import React, { useEffect } from 'react';
 import { LocalMarketGuide } from './LocalMarketGuide';
 import { BrandLogo } from './BrandLogo';
@@ -49,11 +51,13 @@ export function WidgetExperience({ routeData, isPaidLocal, cityName, state, zip,
         <section className="widget-shell widget-intro">
           <h1>{introduction.headline}</h1>
           <p className="widget-intro-copy">{introduction.summary}</p>
+          {!isPaidLocal && showQuotes(routeData) && <a className="quote-link" href="#quote-cost">Compare two quotes for the first year</a>}
         </section>
         <section id="internet-plans" tabIndex={-1} className="widget-shell widget-results" aria-label="Internet plan comparison">
           <CarrierLookupWidget key={window.location.pathname} zip={marketZip} city={city} state={state === 'USA' ? '' : state} />
           <p className="widget-disclosure">Comparison results and provider contact options are supplied by Allconnect / MyFinance. Information entered into the tool is handled by that service. Review its advertiser disclosure and privacy policy. Confirm final availability, prices and installation with the selected provider.</p>
         </section>
+        {!isPaidLocal && showQuotes(routeData) && <QuoteCalculator key={routeData.canonicalPath} route={routeData} />}
         <div id="shopping-help" tabIndex={-1} className="widget-local-guide"><LocalMarketGuide widgetMode routeData={routeData} cityName={city} state={state} zip={zip} /></div>
         <section className="widget-shell widget-guide" id="moving-guide" tabIndex={-1}>
           <div><h2>Moving to a new address?</h2><p>Check your new home before cancelling your current service. Include your unit number and ask your selected provider about self-installation, equipment delivery and available installation dates.</p><a href="#internet-plans">Check plans for your new home</a></div>

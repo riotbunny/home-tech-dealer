@@ -1,0 +1,23 @@
+// Keep the exact same metro links in initial HTML and the interactive footer.
+export const featuredMarkets = [
+  { name: 'Brownsville, TX 78522', path: '/internet/tx/brownsville/78522' },
+  { name: 'Austin, TX 78701', path: '/internet/tx/austin/78701' },
+  { name: 'Dallas, TX 75201', path: '/internet/tx/dallas/75201' },
+  { name: 'Houston, TX 77002', path: '/internet/tx/houston/77002' },
+  { name: 'Los Angeles, CA 90012', path: '/internet/ca/los-angeles/90012' },
+  { name: 'San Francisco, CA 94102', path: '/internet/ca/san-francisco/94102' },
+  { name: 'Miami, FL 33101', path: '/internet/fl/miami/33101' },
+  { name: 'Orlando, FL 32801', path: '/internet/fl/orlando/32801' },
+  { name: 'Tampa, FL 33602', path: '/internet/fl/tampa/33602' },
+  { name: 'New York, NY 10001', path: '/internet/ny/new-york/10001' },
+  { name: 'Chicago, IL 60601', path: '/internet/il/chicago/60601' },
+  { name: 'Columbus, OH 43215', path: '/internet/oh/columbus/43215' },
+  { name: 'Seattle, WA 98101', path: '/internet/wa/seattle/98101' },
+  { name: 'Phoenix, AZ 85004', path: '/internet/az/phoenix/85004' },
+  { name: 'Atlanta, GA 30303', path: '/internet/ga/atlanta/30303' },
+  { name: 'Denver, CO 80202', path: '/internet/co/denver/80202' },
+  { name: 'Philadelphia, PA 19107', path: '/internet/pa/philadelphia/19107' },
+  { name: 'Boston, MA 02201', path: '/internet/ma/boston/02201' },
+  { name: 'Nashville, TN 37201', path: '/internet/tn/nashville/37201' },
+  { name: 'Salt Lake City, UT 84111', path: '/internet/ut/salt-lake-city/84111' },
+];

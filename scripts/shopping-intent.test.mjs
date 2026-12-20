@@ -49,8 +49,20 @@ test('Houston remains discoverable at its existing canonical destination and ret
   assert.equal(response.headers.get('location'), 'https://www.hometechdealer.com/internet/tx/houston/77033?gclid=preserved');
 });
 
+test('local headings precede the widget and help controls stay out of snippets', () => {
+  for (const [path, place] of [['brownsville/78522','Brownsville, TX 78522'], ['el-paso/79904','El Paso, TX 79904']]) {
+    const route = resolveLocationRoute('/internet/tx/' + path);
+    const html = readFileSync('dist/internet/tx/' + path + '/index.html', 'utf8');
+    const heading = getPageIntroduction(route).headline;
+    assert.equal(heading, 'Internet providers in ' + place);
+    assert(html.split('<section id="internet-plans">')[0].includes('<h1>' + heading + '</h1>'));
+    assert(html.includes('<div data-nosnippet><p>Use the Allconnect'));
+  }
+  assert(readFileSync('src/components/CarrierLookupWidget.jsx', 'utf8').includes('className="carrier-lookup-retry" data-nosnippet=""'));
+});
+
 test('the new introductions do not leak to other ZIPs, comparison pages, homepage or PPC', () => {
-  for (const path of ['/', '/internet/local', '/internet/tx/houston/77031', '/internet/tx/houston/77002', '/internet/tx/houston', '/internet/tx/dallas/75202', '/compare/att-vs-comcast', '/compare/verizon-vs-tmobile']) {
+  for (const path of ['/', '/internet/local', '/internet/tx/houston/77031', '/internet/tx/houston/77002', '/internet/tx/houston', '/internet/tx/dallas/75202', '/compare/starlink-vs-viasat', '/compare/optimum-vs-verizon']) {
     assert.equal(getPageIntroduction(resolveLocationRoute(path)).headline, 'Find internet that fits your home and budget.', path);
   }
   const source = readFileSync('src/components/WidgetExperience.jsx', 'utf8');

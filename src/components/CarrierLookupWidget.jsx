@@ -29,7 +29,7 @@ export function CarrierLookupWidget({ zip = '', city = '', state = '' }) {
         className="carrier-lookup-frame"
         referrerPolicy="strict-origin-when-cross-origin"
       />
-      <div className="carrier-lookup-retry">
+      <div className="carrier-lookup-retry" data-nosnippet="">
         {failed && <p role="status">Having trouble loading plans? Reload the comparison tool to try again.</p>}
         <button type="button" onClick={() => { setFailed(false); setHeight(700); setAttempt(value => value + 1); }}>Reload comparison tool</button>
       </div>

@@ -263,6 +263,7 @@ export function parseCitySlug(rawSlug) {
   };
 }
 
+import { expandedComparisons } from './expandedComparisons.js';
 export const POPULAR_COMPARISONS = [
   { id: 'spectrum-vs-att', carrierA: 'spectrum', carrierB: 'att', nameA: 'Spectrum', nameB: 'AT&T', tag: 'Most Compared' },
   { id: 'att-vs-comcast', carrierA: 'att', carrierB: 'comcast', nameA: 'AT&T', nameB: 'Xfinity (Comcast)', tag: 'Fiber vs Cable' },
@@ -271,7 +272,8 @@ export const POPULAR_COMPARISONS = [
   { id: 'cox-vs-att', carrierA: 'cox', carrierB: 'att', nameA: 'Cox', nameB: 'AT&T', tag: 'Cable vs Fiber' },
   { id: 'starlink-vs-viasat', carrierA: 'starlink', carrierB: 'viasat', nameA: 'Starlink', nameB: 'ViaSat', tag: 'Rural Satellite' },
   { id: 'optimum-vs-verizon', carrierA: 'optimum', carrierB: 'verizon', nameA: 'Optimum', nameB: 'Verizon', tag: 'Tri-State Matchup' },
-  { id: 'earthlink-vs-att', carrierA: 'earthlink', carrierB: 'att', nameA: 'EarthLink', nameB: 'AT&T', tag: 'Value vs Speed' }
+  { id: 'earthlink-vs-att', carrierA: 'earthlink', carrierB: 'att', nameA: 'EarthLink', nameB: 'AT&T', tag: 'Value vs Speed' },
+  ...expandedComparisons
 ];
 
 export const POPULAR_CARRIER_HUBS = [
