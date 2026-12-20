@@ -43,6 +43,11 @@ const labelResource = { label: 'FCC guide to comparing broadband-label informati
 // Additional existing pages reviewed against November 15–December 12 queries.
 // Keep these exact-path additions separate from the original 137-page batch.
 const additionalPageGuides = {
+  '/internet/tx/houston/77033': {
+    focus: 'Compare Houston internet by address, connection and full monthly cost',
+    advice: 'For a Houston home in ZIP 77033, compare the plans accepted for your complete street and unit address rather than treating a city-wide provider list as proof of service. Check the connection type, typical upload and download performance, required equipment and total recurring bill. For video calls or large uploads, compare upload figures alongside download speed. Review the price after introductory discounts and any payment or bundle conditions. If you are moving, confirm activation at the new residence before cancelling your current connection. Affordability support is available separately from the shopping tool; Harris County\'s Digital Navigators can help residents research lower-cost options.',
+    topics: ['availability', 'cost', 'install']
+  },
   '/internet/tx/dallas/75204': {
     focus: 'Compare Dallas home internet by connection and total cost',
     advice: 'For a Dallas home, start with the plans returned for the complete street and unit address. Compare the connection offered, typical upload and download performance, and the recurring bill with required equipment. If fiber is offered, confirm that it reaches the residence and ask what installation work is needed. For a rental, check whether internet is already included and who arranges installer access. Compare introductory and ongoing prices, including payment or bundle conditions, before choosing a plan that fits your household.',

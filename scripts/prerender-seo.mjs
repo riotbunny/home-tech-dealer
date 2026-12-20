@@ -7,6 +7,7 @@ import { getComparisonGuide } from '../src/data/comparisonGuides.js';
 import { buildMarketDirectories, directoryGroups, hasPublishedStateHub } from '../src/services/marketDirectory.js';
 import territoryLinks from '../seo/territoryLinks.json' with {type:'json'};
 import { getLongTailGuide } from '../src/data/longTailPageGuides.js';
+import { getPageIntroduction } from '../src/data/pageIntroductions.js';
 
 const base = await readFile('dist/index.html', 'utf8');
 // Unrendered routes must not inherit the homepage's canonical annotation.
@@ -52,6 +53,7 @@ function renderPublishedLinks(data) {
 
 function render(data) {
   const meta = getPageMetadata(data);
+  const introduction = getPageIntroduction(data);
   const isState = data?.routeType === 'state';
   const area = isState ? data.stateName : data && data.state !== 'USA' ? `${data.cityName}, ${data.state}${data.zip ? ` ${data.zip}` : ''}` : 'Your Area';
   const comparison = getComparisonGuide(data);
@@ -60,8 +62,8 @@ function render(data) {
   const providerGuides=POPULAR_CARRIER_HUBS.filter(c=>c.state===data?.state&&c.city.toLowerCase()===data?.cityName?.toLowerCase());
   return `<header style="padding:24px"><a href="/"><img src="/hometechdealer-logo.png" alt="HomeTechDealer" width="205" height="54"></a></header>
   <main style="max-width:1100px;margin:auto;padding:24px;font-family:Arial,sans-serif">
-  <h1>Find internet that fits your home and budget.</h1>
-  <p>Check options for your address, compare prices and speeds, and sign up online.</p><section id="internet-plans"><h2>Compare internet plans for your home</h2><p>Use the Allconnect / MyFinance comparison tool on this page to enter your service address, review local options and connect with a selected provider. JavaScript is required to load the tool.</p><noscript><p>Please enable JavaScript to use the carrier comparison tool.</p></noscript></section>
+  <h1>${escape(introduction.headline)}</h1>
+  <p>${escape(introduction.summary)}</p><section id="internet-plans"><h2>Compare internet plans for your home</h2><p>Use the Allconnect / MyFinance comparison tool on this page to enter your service address, review local options and connect with a selected provider. JavaScript is required to load the tool.</p><noscript><p>Please enable JavaScript to use the carrier comparison tool.</p></noscript></section>
   <h2>${escape(comparison?.title || `Internet ordering guide for ${area}`)}</h2>
   ${comparison ? `<p>${escape(comparison.note)}</p>` : ''}
   <h3>${escape(profile?.focus || 'Prepare for an address-specific availability check')}</h3>

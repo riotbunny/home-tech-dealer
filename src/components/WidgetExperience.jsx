@@ -5,6 +5,7 @@ import { BreadcrumbNav } from './BreadcrumbNav';
 import { Footer } from './Footer';
 import { CarrierLookupWidget } from './CarrierLookupWidget';
 import { PublishedMarketLinks } from './PublishedMarketLinks';
+import { getPageIntroduction } from '../data/pageIntroductions';
 import { CURATED_CITIES, createCitySlug, resolveLocationRoute } from '../data/usCitiesData';
 import './widgetExperience.css';
 
@@ -14,6 +15,7 @@ export function WidgetExperience({ routeData, isPaidLocal, cityName, state, zip,
   state = state || initialRoute?.state || '';
   zip = zip || initialRoute?.zip || '';
   routeData = initialRoute;
+  const introduction = getPageIntroduction(routeData);
   const city = !['state', 'compare'].includes(routeData?.routeType) && state !== 'USA' && cityName && !/^your (area|local)$/i.test(cityName) ? cityName : '';
   const marketZip = zip || CURATED_CITIES.find(item => item.state === state && item.city.toLowerCase() === city.toLowerCase())?.zip || '';
   const cities = CURATED_CITIES.filter(item => item.state === state).slice(0, 12);
@@ -45,8 +47,8 @@ export function WidgetExperience({ routeData, isPaidLocal, cityName, state, zip,
       <main>
         {!isPaidLocal && <BreadcrumbNav routeData={routeData} onNavigate={onNavigateCity} />}
         <section className="widget-shell widget-intro">
-          <h1>Find internet that fits your home and budget.</h1>
-          <p className="widget-intro-copy">Check options for your address, compare prices and speeds, and sign up online.</p>
+          <h1>{introduction.headline}</h1>
+          <p className="widget-intro-copy">{introduction.summary}</p>
         </section>
         <section id="internet-plans" tabIndex={-1} className="widget-shell widget-results" aria-label="Internet plan comparison">
           <CarrierLookupWidget key={window.location.pathname} zip={marketZip} city={city} state={state === 'USA' ? '' : state} />

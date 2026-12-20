@@ -2,6 +2,11 @@ import { normalizeStateCode } from './geoLocation.js';
 
 export const SITE_ORIGIN = 'https://www.hometechdealer.com';
 const PAGE_TITLE_OVERRIDES = {
+  '/internet/tx/houston/77033': 'Houston Internet Providers | Compare Plans at Your Address',
+  '/compare/frontier-vs-spectrum': 'Frontier vs Spectrum Internet | Fiber, Costs & Uploads',
+  '/compare/earthlink-vs-att': 'EarthLink vs AT&T Internet | Costs, Support & Plans',
+  '/compare/cox-vs-att': 'Cox vs AT&T Internet | Compare Connections & Costs',
+  '/compare/spectrum-vs-att': 'Spectrum vs AT&T Internet | Fiber, Prices & Plans',
   '/compare/att-vs-comcast': 'AT&T vs Xfinity (Comcast) Internet | HomeTechDealer',
   '/internet/va/iron-gate/24448': 'Iron Gate, VA Internet | Check Fiber & Other Plans',
   '/internet/ar/clarkedale/72325': 'Clarkedale, AR Internet | Check Fiber Availability',
@@ -10,6 +15,11 @@ const PAGE_TITLE_OVERRIDES = {
   '/internet/il/chicago/60601': 'Chicago Internet Providers | Check Fiber & Home Plans'
 };
 const PAGE_DESCRIPTION_OVERRIDES = {
+  '/internet/tx/houston/77033': 'Compare internet plans for your Houston address. Review connection types, upload and download speeds, equipment and ongoing costs before ordering online.',
+  '/compare/frontier-vs-spectrum': 'Compare Frontier and Spectrum internet by connection type, upload speeds, equipment, installation and ongoing cost. Check which plans serve your address.',
+  '/compare/earthlink-vs-att': 'Compare EarthLink and AT&T internet by connection, full monthly cost, equipment, billing and support. Check the terms for your exact address before ordering.',
+  '/compare/cox-vs-att': 'Compare Cox, now Spectrum, with AT&T home internet. Review the connection, upload speeds, equipment and full cost of the plans offered at your address.',
+  '/compare/spectrum-vs-att': 'Compare Spectrum with AT&T Fiber or Internet Air. Review upload speeds, equipment, installation and ongoing prices for the plans available at your address.',
   '/internet/tx/dallas/75204': 'Compare home internet options for your Dallas address, including fiber where offered. Review ongoing prices, equipment and installation, then order online.',
   '/internet/fl/miami/33134': 'Compare home internet plans for your Miami address, check fiber options where offered, and review prices and speeds before signing up online.',
   '/internet/il/chicago/60601': 'Compare fiber and other home internet options for your Chicago apartment or house. Check your address, review plan terms and order online.'

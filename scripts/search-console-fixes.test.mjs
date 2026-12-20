@@ -6,7 +6,7 @@ import {resolveLocationRoute, POPULAR_COMPARISONS, POPULAR_CARRIER_HUBS} from '.
 import {getComparisonGuide} from '../src/data/comparisonGuides.js';
 import {getPageMetadata} from '../src/services/seoMetadata.js';
 const req = (path, method = 'GET') => new Request(`https://www.hometechdealer.com${path}`, {method,headers:{'x-vercel-ip-country':'US'}});
-const escape = value => value.replaceAll('&','&amp;');
+const escape = value => value.replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 
 test('all published destinations remain available; invalid pages return real 404s', async () => {
   let count = 0;

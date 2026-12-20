@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {resolveLocationRoute} from '../src/data/usCitiesData.js';
+import {getPageIntroduction} from '../src/data/pageIntroductions.js';
+import {getPageMetadata, getPageSchema} from '../src/services/seoMetadata.js';
+import {getLongTailGuide} from '../src/data/longTailPageGuides.js';
+import {getLocalGuide} from '../src/data/localGuides.js';
+import {getComparisonGuide} from '../src/data/comparisonGuides.js';
+import middleware from '../middleware.js';
+
+const targets = ['/internet/tx/houston/77033', ...['frontier-vs-spectrum', 'earthlink-vs-att', 'cox-vs-att', 'spectrum-vs-att'].map(id => `/compare/${id}`)];
+const escape = value => value.replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+const inlineScripts = html => [...html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)].filter(m => !m[1].includes('src=') && !m[1].includes('ld+json')).map(m => m[0]);
+
+test('reviewed shopping intent is present before JavaScript with matching metadata and unchanged tracking', () => {
+  const template = readFileSync('dist/app.html', 'utf8');
+  for (const path of targets) {
+    const route = resolveLocationRoute(path);
+    const html = readFileSync(`dist${path}/index.html`, 'utf8');
+    const intro = getPageIntroduction(route);
+    const meta = getPageMetadata(route);
+    const guide = getComparisonGuide(route) || getLongTailGuide(route);
+    assert(html.includes(`<h1>${escape(intro.headline)}</h1>`), path);
+    assert(html.includes(`<p>${escape(intro.summary)}</p>`), path);
+    assert(html.indexOf(escape(intro.summary)) < html.indexOf('id="internet-plans"'), path);
+    assert(html.includes(`<title>${escape(meta.title)}</title>`), path);
+    assert(html.includes(`<meta name="description" content="${escape(meta.description)}"`), path);
+    assert(html.includes(`<link rel="canonical" href="https://www.hometechdealer.com${path}"`), path);
+    assert(html.includes(escape(guide.advice)), path);
+    assert(guide.questions.every(q => html.includes(escape(q))), path);
+    const schema = JSON.parse(html.match(/<script id="pseo-jsonld" type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.deepEqual(schema, getPageSchema(route));
+    assert.deepEqual(inlineScripts(html), inlineScripts(template), path);
+    assert(!html.includes('<iframe'), `Widget bootstrapping changed: ${path}`);
+  }
+});
+
+test('Houston remains discoverable at its existing canonical destination and retains its local resource', () => {
+  const route = resolveLocationRoute(targets[0]);
+  const guide = getLongTailGuide(route);
+  const local = getLocalGuide('Houston', 'TX');
+  assert(guide.advice.includes(local.advice));
+  assert.deepEqual(guide.resource, local.resource);
+  assert(guide.advice.split(/\s+/).length <= 230);
+  assert(readFileSync('dist/internet/tx/houston/index.html', 'utf8').includes('href="/internet/tx/houston/77033"'));
+  const response = middleware(new Request('https://www.hometechdealer.com/internet/us/houston/77033?gclid=preserved', {headers:{'x-vercel-ip-country':'US'}}));
+  assert.equal(response.status, 308);
+  assert.equal(response.headers.get('location'), 'https://www.hometechdealer.com/internet/tx/houston/77033?gclid=preserved');
+});
+
+test('the new introductions do not leak to other ZIPs, comparison pages, homepage or PPC', () => {
+  for (const path of ['/', '/internet/local', '/internet/tx/houston/77031', '/internet/tx/houston/77002', '/internet/tx/houston', '/internet/tx/dallas/75201', '/compare/att-vs-comcast', '/compare/verizon-vs-tmobile']) {
+    assert.equal(getPageIntroduction(resolveLocationRoute(path)).headline, 'Find internet that fits your home and budget.', path);
+  }
+  const source = readFileSync('src/components/WidgetExperience.jsx', 'utf8');
+  assert(source.includes('const introduction = getPageIntroduction(routeData);'));
+  assert(source.includes('<h1>{introduction.headline}</h1>'));
+  assert(source.includes('{introduction.summary}</p>'));
+});
