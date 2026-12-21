@@ -24,6 +24,10 @@ export function CarrierLookupWidget({ zip = '', city = '', state = '' }) {
   }, []);
   return (
     <div className="carrier-lookup">
+      <div className="mb-4 px-4 sm:px-0" data-nosnippet="">
+        <p className="font-semibold">Get more accurate options for your home</p>
+        <p className="mt-1 text-sm leading-relaxed">Click the location or pencil below and enter your full service address.</p>
+      </div>
       <iframe
         ref={frame}
         title="Compare local internet plans"
