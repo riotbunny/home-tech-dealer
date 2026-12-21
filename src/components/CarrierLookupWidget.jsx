@@ -26,7 +26,7 @@ export function CarrierLookupWidget({ zip = '', city = '', state = '' }) {
     <div className="carrier-lookup">
       <div className="mb-4 px-4 sm:px-0" data-nosnippet="">
         <p className="font-semibold">Get more accurate options for your home</p>
-        <p className="mt-1 text-sm leading-relaxed">Click the location or pencil below and enter your full service address.</p>
+        <p className="mt-1 text-sm leading-relaxed">Tap or click your city/ZIP or the pencil icon below to enter your full service address.</p>
       </div>
       <iframe
         ref={frame}
