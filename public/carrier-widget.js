@@ -6,6 +6,11 @@
   const zip = params.get('zip');
   // Preserve the original reporting field; data-zip separately seeds market results.
   if (/^\d{5}$/.test(zip || '')) { placeholder.dataset.subId = zip; placeholder.dataset.zip = zip; }
+  // The existing MyFinance loader supports data-sub-id2. Keep ZIP in Sub ID1;
+  // use Sub ID2 only for a public page path, never a full URL or query string.
+  const page = params.get('page') || '';
+  const publicPage = /^(?:\/|\/internet(?:\/local|\/[a-z]{2}(?:\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\/\d{5})?)?)?|\/compare\/[a-z0-9]+(?:-[a-z0-9]+)*|\/providers?\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*){0,2})$/;
+  if (page.length <= 200 && publicPage.test(page)) placeholder.dataset.subId2 = page;
   // These location/theme attributes are supported by the vendor embed.
   if (params.get('city')) placeholder.dataset.city = params.get('city').slice(0, 100);
   if (/^[A-Z]{2}$/.test(params.get('state') || '')) placeholder.dataset.state = params.get('state');

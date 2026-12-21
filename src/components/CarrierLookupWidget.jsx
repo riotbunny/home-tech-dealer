@@ -5,6 +5,9 @@ export function CarrierLookupWidget({ zip = '', city = '', state = '' }) {
   const [height, setHeight] = useState(700);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  // Attribute this widget instance to its page, without query strings or hashes.
+  // Freeze through retries and geolocation updates; route changes remount it.
+  const [attributionPage] = useState(() => window.location.pathname);
   // Keep a shopper's entered location/results when the parent geolocation resolves.
   const [initialLocation] = useState(() => ({ zip: /^\d{5}$/.test(zip) ? zip : '', city, state }));
   useEffect(() => {
@@ -24,7 +27,7 @@ export function CarrierLookupWidget({ zip = '', city = '', state = '' }) {
       <iframe
         ref={frame}
         title="Compare local internet plans"
-        src={`/carrier-widget.html?zip=${encodeURIComponent(initialLocation.zip)}&city=${encodeURIComponent(initialLocation.city)}&state=${encodeURIComponent(initialLocation.state)}&attempt=${attempt}`}
+        src={`/carrier-widget.html?zip=${encodeURIComponent(initialLocation.zip)}&city=${encodeURIComponent(initialLocation.city)}&state=${encodeURIComponent(initialLocation.state)}&page=${encodeURIComponent(attributionPage)}&attempt=${attempt}`}
         style={{ height }}
         className="carrier-lookup-frame"
         referrerPolicy="strict-origin-when-cross-origin"
