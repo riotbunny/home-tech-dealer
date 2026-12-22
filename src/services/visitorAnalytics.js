@@ -38,14 +38,10 @@ export function createVisitorAnalytics(win) {
         // Destination-scoped settings avoid changing Google Ads defaults.
         win.gtag('config', VISITOR_MEASUREMENT_ID, {
           groups: 'visitor_analytics',
-          send_page_view: false,
+          // One config-generated view only; do not also send a manual page_view.
+          send_page_view: true,
           allow_google_signals: false,
           allow_ad_personalization_signals: false,
-          page_location: pageLocation,
-          page_referrer: pageReferrer
-        });
-        win.gtag('event', 'page_view', {
-          send_to: VISITOR_MEASUREMENT_ID,
           page_location: pageLocation,
           page_referrer: pageReferrer,
           page_title: win.document.title

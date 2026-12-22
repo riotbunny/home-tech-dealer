@@ -21,15 +21,14 @@ test('one initial pageview, deduplicated route renders, destination isolation an
   assert.equal(analytics.trackPageView(), true);
   assert.equal(analytics.trackPageView(), false);
   assert.equal(win.location.href, original);
-  assert.equal(calls.length, 2);
+  assert.equal(calls.length, 1);
   assert.equal(calls[0][1], VISITOR_MEASUREMENT_ID);
   assert.equal(calls[0][2].groups, 'visitor_analytics');
-  assert.equal(calls[0][2].send_page_view, false);
-  assert.equal(calls[1][2].send_to, VISITOR_MEASUREMENT_ID);
-  assert.equal(calls[1][2].page_referrer, 'https://www.facebook.com/');
+  assert.equal(calls[0][2].send_page_view, true);
+  assert.equal(calls[0][2].page_referrer, 'https://www.facebook.com/');
   win.location.href = 'https://www.hometechdealer.com/internet/tx/dallas/75201?address=private';
   assert.equal(analytics.trackPageView(), true);
-  assert.equal(calls[3][2].page_location, 'https://www.hometechdealer.com/internet/tx/dallas/75201');
+  assert.equal(calls[1][2].page_location, 'https://www.hometechdealer.com/internet/tx/dallas/75201');
   assert.ok(calls.every(call => !call.includes('AW-16641283046')));
 });
 
