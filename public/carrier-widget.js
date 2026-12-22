@@ -11,6 +11,13 @@
   const page = params.get('page') || '';
   const publicPage = /^(?:\/|\/internet(?:\/local|\/[a-z]{2}(?:\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\/\d{5})?)?)?|\/compare\/[a-z0-9]+(?:-[a-z0-9]+)*|\/providers?\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z0-9]+(?:-[a-z0-9]+)*){0,2})$/;
   if (page.length <= 200 && publicPage.test(page)) placeholder.dataset.subId2 = page;
+  // Supported vendor reporting fields, independent of availability and checkout.
+  // Require a complete numeric tuple; do not forward arbitrary URL parameters.
+  const adIds = ['htd_campaign_id', 'htd_adset_id', 'htd_ad_id'].map(key => params.get(key));
+  if (navigator.doNotTrack !== '1' && navigator.globalPrivacyControl !== true &&
+      adIds.every(value => /^\d{5,30}$/.test(value || ''))) {
+    [placeholder.dataset.subId3, placeholder.dataset.subId4, placeholder.dataset.subId5] = adIds;
+  }
   // These location/theme attributes are supported by the vendor embed.
   if (params.get('city')) placeholder.dataset.city = params.get('city').slice(0, 100);
   if (/^[A-Z]{2}$/.test(params.get('state') || '')) placeholder.dataset.state = params.get('state');

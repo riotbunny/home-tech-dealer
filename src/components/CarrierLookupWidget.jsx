@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { getAdAttribution } from '../services/adAttribution';
 
 export function CarrierLookupWidget({ zip = '', city = '', state = '' }) {
   const frame = useRef(null);
@@ -8,6 +9,8 @@ export function CarrierLookupWidget({ zip = '', city = '', state = '' }) {
   // Attribute this widget instance to its page, without query strings or hashes.
   // Freeze through retries and geolocation updates; route changes remount it.
   const [attributionPage] = useState(() => window.location.pathname);
+  const [adAttribution] = useState(getAdAttribution);
+  const adQuery = adAttribution ? `&htd_campaign_id=${adAttribution.campaign}&htd_adset_id=${adAttribution.adset}&htd_ad_id=${adAttribution.ad}` : '';
   // Keep a shopper's entered location/results when the parent geolocation resolves.
   const [initialLocation] = useState(() => ({ zip: /^\d{5}$/.test(zip) ? zip : '', city, state }));
   useEffect(() => {
@@ -31,7 +34,7 @@ export function CarrierLookupWidget({ zip = '', city = '', state = '' }) {
       <iframe
         ref={frame}
         title="Compare local internet plans"
-        src={`/carrier-widget.html?zip=${encodeURIComponent(initialLocation.zip)}&city=${encodeURIComponent(initialLocation.city)}&state=${encodeURIComponent(initialLocation.state)}&page=${encodeURIComponent(attributionPage)}&attempt=${attempt}`}
+        src={`/carrier-widget.html?zip=${encodeURIComponent(initialLocation.zip)}&city=${encodeURIComponent(initialLocation.city)}&state=${encodeURIComponent(initialLocation.state)}&page=${encodeURIComponent(attributionPage)}&attempt=${attempt}${adQuery}`}
         style={{ height }}
         className="carrier-lookup-frame"
         referrerPolicy="strict-origin-when-cross-origin"
