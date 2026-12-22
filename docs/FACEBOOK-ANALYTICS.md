@@ -13,6 +13,10 @@
 
 ## Copy a link into a Facebook post, caption or comment
 
+**Short link for the six-carrier Page post:** https://www.hometechdealer.com/fb6
+
+This fixed, non-indexable redirect expands to the full six-carrier Page-post URL below. It does not create a new content page or change existing canonicals. Use the separate placement links below when you want to distinguish individual groups.
+
 Use a distinct post label for every new post and a distinct placement label for each group. The group-01/02/03 entries are reusable examples: assign each to one group and keep a private record of that mapping. Do not put private group names, customer details or service addresses into campaign labels.
 
 ### Six-carrier image — Page post

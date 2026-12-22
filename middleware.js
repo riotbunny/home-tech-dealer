@@ -3,6 +3,8 @@ import postalRoutes from './seo/postalRoutes.json' with { type: 'json' };
 import { createPageValidator, notFoundResponse } from './src/services/pageRoutes.js';
 
 const isKnownPage = createPageValidator(postalRoutes);
+// Fixed campaign aliases only: incoming parameters cannot change the destination.
+const facebookSixCarrierPost = 'https://www.hometechdealer.com/?utm_source=facebook&utm_medium=social&utm_campaign=internet-shopping&utm_content=six-carriers-20261221&utm_term=page';
 
 const allowedCountries = ['US'];
 const knownGoodBotPattern = /googlebot|bingbot|yandex|baiduspider|slurp/i;
@@ -13,6 +15,16 @@ export const config = {
 
 export default function middleware(request) {
   const url = new URL(request.url);
+  if (url.pathname === '/fb6' || url.pathname === '/fb6/') {
+    return new Response(null, {
+      status: 302,
+      headers: {
+        location: facebookSixCarrierPost,
+        'x-robots-tag': 'noindex, follow',
+        'cache-control': 'public, max-age=300'
+      }
+    });
+  }
   const canonicalPath = canonicalInternetPath(url.pathname, postalRoutes, cityStates);
   if (canonicalPath !== url.pathname) {
     if (!isKnownPage(canonicalPath)) return notFoundResponse(request.method);
