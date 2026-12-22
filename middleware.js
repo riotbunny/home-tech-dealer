@@ -1,6 +1,7 @@
 import { canonicalInternetPath } from './src/services/canonicalRoutes.js';
 import postalRoutes from './seo/postalRoutes.json' with { type: 'json' };
 import { createPageValidator, notFoundResponse } from './src/services/pageRoutes.js';
+import { searchCrawlerName, isVerifiedSearchCrawler } from './src/services/searchCrawlerAccess.js';
 
 const isKnownPage = createPageValidator(postalRoutes);
 // Fixed campaign aliases only: incoming parameters cannot change the destination.
@@ -14,6 +15,10 @@ export const config = {
 };
 
 export default function middleware(request) {
+  return handleRequest(request);
+}
+
+export function handleRequest(request, verifySearchCrawler = isVerifiedSearchCrawler) {
   const url = new URL(request.url);
   if (url.pathname === '/fb6' || url.pathname === '/fb6/') {
     return new Response(null, {
@@ -42,10 +47,20 @@ export default function middleware(request) {
 
   const userAgent = request.headers.get('user-agent') || '';
 
+  // The exception only reads public pages/assets, never APIs or write requests.
+  // All regular visitor rules and existing search-engine handling stay intact.
+  if (searchCrawlerName(userAgent) && !url.pathname.startsWith('/api/')) {
+    return verifySearchCrawler(request).then(verified => verified ? undefined : countryBlockedResponse());
+  }
+
   if (knownGoodBotPattern.test(userAgent)) {
     return;
   }
 
+  return countryBlockedResponse();
+}
+
+function countryBlockedResponse() {
   const fakeNginxError = `<!DOCTYPE html>
 <html>
 <head>
