@@ -3,6 +3,10 @@ import ReactDOM from 'react-dom/client'
 import App from './App.jsx'
 import './index.css'
 import { connectPhoneTracking } from './services/phoneTracking'
+import { initializeVisitorAnalytics } from './services/visitorAnalytics'
+
+// Capture the landing URL and Facebook campaign before location suggestions run.
+initializeVisitorAnalytics();
 
 const disconnectPhoneTracking = connectPhoneTracking(document.getElementById('root'));
 if (import.meta.hot) import.meta.hot.dispose(disconnectPhoneTracking);

@@ -25,8 +25,11 @@ import {
 } from './services/catalogService';
 import { LegalPage } from './components/LegalPages';
 import { WidgetExperience } from './components/WidgetExperience';
+import { trackVisitorPageView } from './services/visitorAnalytics';
 
 export function App() {
+  // Observe route renders without changing navigation or sending duplicate views.
+  useEffect(() => { trackVisitorPageView(); });
   const initialLoc = getStoredDefaultLocation();
   const [activeTab, setActiveTab] = useState('qualifier');
   const hostname = typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : '';
